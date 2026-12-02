@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escalas Arq</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:16px;max-width:480px;margin:auto}
+h1{font-size:1.2rem}label{display:block;margin:10px 0 2px;font-size:.85rem}
+input,select{width:100%;padding:8px;font-size:1rem;box-sizing:border-box}
+nav{display:flex;gap:8px;margin-bottom:12px}nav button{flex:1;padding:10px;font-size:1rem}
+nav .on{background:#222;color:#fff}table{width:100%;margin-top:12px;border-collapse:collapse}
+td{padding:6px;border-bottom:1px solid #ddd}td+td{text-align:right;font-weight:600}
+section{display:none}section.on{display:block}
+</style>
+</head>
+<body>
+<h1>Escalas Arq — Projeto 3, FAUP 2026-27</h1>
+<nav><button id="b1" class="on" onclick="tab(1)">Programa</button><button id="b2" onclick="tab(2)">Escalas</button></nav>
+
+<section id="s1" class="on">
+<label>Área bruta acima do solo (m²) — máx. do enunciado: 20000</label>
+<input id="ab" type="number" value="20000" oninput="calc()">
+<label>Nº de espaços polivalentes comerciais/escritórios</label>
+<input id="nc" type="number" value="0" oninput="calc()">
+<table id="out"></table>
+</section>
+
+<section id="s2">
+<label>Escala 1 : </label>
+<select id="esc" onchange="conv('d')"><option>2000</option><option>1000</option><option selected>500</option><option>200</option><option>100</option></select>
+<label>No desenho (mm)</label><input id="d" type="number" oninput="conv('d')">
+<label>Na realidade (m)</label><input id="r" type="number" oninput="conv('r')">
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+function tab(n){[1,2].forEach(i=>{$('s'+i).classList.toggle('on',i==n);$('b'+i).classList.toggle('on',i==n)})}
+function calc(){
+  const A=+$('ab').value||0, nc=+$('nc').value||0;
+  const poli=A*0.10, hab=A-poli;               // mínimo 10% polivalentes (enunciado)
+  const mix={T0:[.2,60],T1:[.2,80],T2:[.3,110],T3:[.3,135]};
+  const media=Object.values(mix).reduce((s,[p,a])=>s+p*a,0); // 101.5 m² AB
+  const N=Math.floor(hab/media);
+  let rows=[['Polivalentes (mín. 10%)',poli.toFixed(0)+' m²'],['Habitação',hab.toFixed(0)+' m²'],['Total de apartamentos',N]];
+  for(const[k,[p]] of Object.entries(mix)) rows.push([k+' ('+p*100+'%)',Math.round(N*p)]);
+  rows.push(['Parcelas mínimas (máx. 60 apt.)',Math.ceil(N/60)],
+    ['Estac. coberto',Math.ceil(1.5*N+poli/50)+' lugares'],
+    ['Estac. ao ar livre',Math.ceil(.25*N+nc)+' lugares'],
+    ['Pisos permitidos','3 a 6'],['Permeável por parcela','30%']);
+  $('out').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+}
+function conv(from){
+  const e=+$('esc').value;
+  if(from=='d') $('r').value=(+$('d').value*e/1000)||'';
+  else $('d').value=(+$('r').value*1000/e)||'';
+}
+calc();
+</script>
+</body>
+</html>
