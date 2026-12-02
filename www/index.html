@@ -110,6 +110,21 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 @media(max-width:47.99rem){#ck{display:none}}
 .three{display:grid;gap:1rem}
 @media(min-width:48rem){.three{grid-template-columns:1.2fr 1fr 1fr}}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stp{display:grid;grid-template-columns:2.25rem 1fr 2.25rem;align-items:stretch}
+.stp input{border-radius:0;border-left:0;border-right:0;text-align:center;font-weight:650;font-size:1.05rem;padding:0 1.6rem 0 .25rem}
+.stp .u{grid-column:2;grid-row:1;justify-self:end;align-self:center;margin-right:.5rem;font-size:.7rem;font-weight:700;color:var(--soft);pointer-events:none}
+.stp button{border:1px solid var(--rule);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);color:var(--chocolate);font:inherit;font-size:1.25rem;font-weight:700;line-height:1;cursor:pointer;transition:background-color 160ms var(--ease),transform 100ms var(--ease)}
+.stp button:first-child{border-radius:2px 0 0 2px}.stp button:last-child{border-radius:0 2px 2px 0}
+.stp button:hover{background:var(--chocolate);color:var(--paper)}
+.stp button:active{transform:scale(.96)}
+.pc{position:relative;display:block}
+.pc input{padding:0 1rem 0 .25rem;font-weight:650;font-size:1.05rem}
+.pc::after{content:"%";position:absolute;right:.35rem;top:50%;transform:translateY(-50%);font-size:.65rem;font-weight:700;color:var(--soft);pointer-events:none}
+.mixhead{display:flex;align-items:center;gap:.6rem;margin:.45rem 0 .15rem}
+.mixhead label{margin:0;flex:1}
+.mixhead #soma{font-size:.75rem;font-weight:800;font-variant-numeric:tabular-nums}
 .two{display:grid;gap:1rem}
 @media(min-width:48rem){.two{grid-template-columns:1fr 1.2fr;gap:1.5rem}}
 .two h3{margin:0 0 .4rem;padding:.35rem .6rem;border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -151,20 +166,20 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 <div class="prog">
 <div>
 <div class="pair">
-  <div><label for="ab">Área bruta (m²) · máx. 20000</label><input id="ab" type="number" inputmode="decimal" value="20000" oninput="calc()"></div>
-  <div><label for="nc">Unid. comerciais (n.º)</label><input id="nc" type="number" inputmode="numeric" value="0" oninput="calc()"></div>
+  <div><label for="ab">Área bruta · máx. 20000</label><div class="stp"><button type="button" aria-label="Menos 100" onclick="bump('ab',-100)">−</button><input id="ab" type="number" min="0" step="100" inputmode="decimal" value="20000" oninput="calc()"><span class="u">m²</span><button type="button" aria-label="Mais 100" onclick="bump('ab',100)">+</button></div></div>
+  <div><label for="nc">Unid. comerciais</label><div class="stp"><button type="button" aria-label="Menos 1" onclick="bump('nc',-1)">−</button><input id="nc" type="number" min="0" step="1" inputmode="numeric" value="0" oninput="calc()"><span class="u">n.º</span><button type="button" aria-label="Mais 1" onclick="bump('nc',1)">+</button></div></div>
 </div>
-<label>Mix de tipologias (%) · enunciado 20/20/30/30</label>
+<div class="mixhead"><label>Mix · enunciado 20/20/30/30</label><span id="soma"></span><button type="button" class="ref" onclick="reset()">repor</button></div>
 <div class="mix">
-  <div><label for="p0">T0</label><input id="p0" type="number" inputmode="decimal" value="20" oninput="calc()"></div>
-  <div><label for="p1">T1</label><input id="p1" type="number" inputmode="decimal" value="20" oninput="calc()"></div>
-  <div><label for="p2">T2</label><input id="p2" type="number" inputmode="decimal" value="30" oninput="calc()"></div>
-  <div><label for="p3">T3</label><input id="p3" type="number" inputmode="decimal" value="30" oninput="calc()"></div>
-  <div><label for="p4">T4</label><input id="p4" type="number" inputmode="decimal" value="0" oninput="calc()"></div>
+  <div><label for="p0">T0</label><span class="pc"><input id="p0" type="number" min="0" step="5" inputmode="decimal" value="20" oninput="calc()"></span></div>
+  <div><label for="p1">T1</label><span class="pc"><input id="p1" type="number" min="0" step="5" inputmode="decimal" value="20" oninput="calc()"></span></div>
+  <div><label for="p2">T2</label><span class="pc"><input id="p2" type="number" min="0" step="5" inputmode="decimal" value="30" oninput="calc()"></span></div>
+  <div><label for="p3">T3</label><span class="pc"><input id="p3" type="number" min="0" step="5" inputmode="decimal" value="30" oninput="calc()"></span></div>
+  <div><label for="p4">T4</label><span class="pc"><input id="p4" type="number" min="0" step="5" inputmode="decimal" value="0" oninput="calc()"></span></div>
 </div>
 <div class="pair">
-  <div><label for="npar">Parcelas (n.º)</label><input id="npar" type="number" inputmode="numeric" value="3" oninput="calc()"></div>
-  <div><label for="npis">Pisos (média)</label><input id="npis" type="number" inputmode="numeric" value="4" oninput="calc()"></div>
+  <div><label for="npar">Parcelas</label><div class="stp"><button type="button" aria-label="Menos 1" onclick="bump('npar',-1)">−</button><input id="npar" type="number" min="1" step="1" inputmode="numeric" value="3" oninput="calc()"><span class="u">n.º</span><button type="button" aria-label="Mais 1" onclick="bump('npar',1)">+</button></div></div>
+  <div><label for="npis">Pisos (média)</label><div class="stp"><button type="button" aria-label="Menos 1" onclick="bump('npis',-1)">−</button><input id="npis" type="number" min="1" step="1" inputmode="numeric" value="4" oninput="calc()"><span class="u">pisos</span><button type="button" aria-label="Mais 1" onclick="bump('npis',1)">+</button></div></div>
 </div>
 <p id="aviso" role="status"></p>
 </div>
@@ -266,6 +281,7 @@ function calc(){
   const N=Math.floor(hab/media);
   // T1-T3 devem manter-se; o enunciado diz "aproximadamente" e não dá tolerância
   const av=[];
+  $('soma').textContent='Σ '+soma+'% '+(soma==100?'✓':'✗');$('soma').className=soma==100?'ok':'no';
   if(soma!=100) av.push('A soma das percentagens é '+soma+'%, deve ser 100%. '+refBtn('mix'));
   if([1,2,3].some(i=>pc[i]!=ref[i])) av.push('Recomendado manter T1, T2 e T3 em 20/30/30. '+refBtn('mix'));
   if(pc[4]>0) av.push('T4 não existe no enunciado; área de 160 m² assumida por mim. '+refBtn('areas'));
@@ -296,7 +312,13 @@ function calc(){
   V={npar,npis,pegada,volume,A,hab,poli,nc,N,mediaAB:media,parcelas:Math.ceil(N/60),estCob:Math.ceil(1.5*N+poli/50),estLivre:Math.ceil(.25*N+nc)};
   pc.forEach((x,i)=>{V['pT'+i]=x;V['T'+i]=Math.round(N*x/100)});
   renderCalcs();
+  try{localStorage.setItem('escalasarq',JSON.stringify(IDS.map(i=>$(i).value)))}catch(e){}
 }
+const IDS=['ab','nc','p0','p1','p2','p3','p4','npar','npis'];
+function bump(id,d){const el=$(id);el.value=Math.max(+el.min||0,(+el.value||0)+d);calc()}
+function reset(){[20,20,30,30,0].forEach((v,i)=>$('p'+i).value=v);calc()}
+try{const sv=JSON.parse(localStorage.getItem('escalasarq'));if(Array.isArray(sv))IDS.forEach((i,k)=>{if(sv[k]!=null)$(i).value=sv[k]})}catch(e){}
+if(document.querySelectorAll)document.querySelectorAll('input[type=number]').forEach(i=>i.addEventListener('focus',()=>i.select()));
 const A1=[594,841], LOTE=20050; // folha A1 ao alto (mm); área de intervenção (m²)
 function conv(from){
   const e=+$('esc').value;
