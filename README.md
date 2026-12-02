@@ -4,66 +4,62 @@ App Android com a calculadora do programa (Ficha do 2.º Exercício, Projeto 3, 
 
 Não precisas de editor, IntelliJ, Android Studio nem de saber programar. Só de um computador, de um telemóvel Android e de internet.
 
-## Instalar (a partir do computador)
+## Instalar no computador (para usar no computador)
 
-Funciona em Windows, Mac e Linux. O computador descarrega o ficheiro e o telemóvel instala-o.
+Funciona em Windows, Mac e Linux. Há duas formas: a mais simples abre a app no browser; a outra instala o APK num emulador Android.
 
-### 1. Descarregar o APK no computador
+### Opção 1: abrir no browser (a mais simples, sem instalar nada)
 
-1. Abre https://github.com/mtsguerra/escalasArq/releases
-2. Na versão mais recente (a primeira da lista), abre **Assets**.
-3. Clica em **`escalas-arq.apk`**. O ficheiro vai para a pasta **Transferências** (Downloads).
+1. Abre https://github.com/mtsguerra/escalasArq
+2. Clica no botão verde **Code → Download ZIP**.
+3. Abre o ZIP descarregado e extrai-o (Windows: botão direito → **Extrair tudo**; Mac: duplo clique).
+4. Dentro da pasta extraída, abre a pasta **www** e faz duplo clique em **`index.html`**. A app abre no teu browser (Chrome, Edge, Firefox ou Safari).
+5. Opcional: nesse browser, adiciona a página aos favoritos para a abrires depressa.
 
-### 2. Passar o ficheiro para o telemóvel
+Funciona sem internet, depois de extraíres o ZIP.
 
-Escolhe **uma** destas formas:
+### Opção 2: instalar o APK num emulador Android
 
-- **Cabo USB**
-  1. Liga o telemóvel ao computador e, no telemóvel, escolhe **Transferência de ficheiros**.
-  2. Copia o `escalas-arq.apk` para a pasta **Download** do telemóvel.
-  3. No Mac, precisas primeiro da app gratuita *Android File Transfer*.
-- **Sem cabo**: envia o ficheiro para ti próprio por email, WhatsApp/Telegram ou Google Drive e abre-o no telemóvel.
+Usa o mesmo APK do telemóvel, dentro de um emulador. Exemplo com o BlueStacks (grátis, Windows e Mac):
 
-### 3. Instalar no telemóvel
+1. Descarrega e instala o BlueStacks em https://www.bluestacks.com
+2. Descarrega o APK: abre https://github.com/mtsguerra/escalasArq/releases, vai a **Assets** da versão mais recente e clica em **`escalas-arq.apk`**.
+3. Abre o BlueStacks e espera que o ambiente Android arranque.
+4. Arrasta o `escalas-arq.apk` para a janela do BlueStacks (ou usa o ícone **Instalar APK** na barra lateral).
+5. A app "Escalas Arq" aparece no ecrã inicial do BlueStacks. Clica para abrir.
 
-1. No telemóvel, abre a app **Ficheiros → Download** e toca em `escalas-arq.apk`.
-2. Se o Android disser que a instalação está bloqueada:
-   - Toca em **Definições**.
-   - Ativa **Permitir desta fonte**.
-   - Volta atrás e toca em **Instalar**.
-3. Se aparecer o aviso do **Google Play Protect** ("app não verificada"), toca em **Instalar mesmo assim**.
-4. Toca em **Abrir**. A app "Escalas Arq" fica no ecrã de aplicações.
+Em Linux, usa o [Waydroid](https://waydro.id) e `waydroid app install escalas-arq.apk`.
 
-### Alternativa: instalar por cabo com `adb`
+## Instalar no telemóvel (Android)
 
-Para quem prefere linha de comandos.
+### Só com o telemóvel
 
-1. No telemóvel: **Definições → Sobre o telefone**, toca 7 vezes em **Número da compilação**.
-2. Em **Definições → Opções de programador**, ativa **Depuração USB**.
-3. Instala o `adb`:
-   - Windows: descarrega as [platform-tools](https://developer.android.com/tools/releases/platform-tools) e descompacta.
-   - Mac: `brew install android-platform-tools`
-   - Linux: `sudo apt install adb`
-4. Liga o telemóvel por USB e aceita "Permitir depuração USB".
-5. Na pasta do APK, corre `adb devices` (o telemóvel deve aparecer) e depois:
+1. No telemóvel, abre https://github.com/mtsguerra/escalasArq/releases e toca em `escalas-arq.apk` (em **Assets**).
+2. Se o browser avisar que o ficheiro "pode ser perigoso", toca em **Descarregar na mesma**.
+3. Abre o ficheiro descarregado (notificação, ou app **Ficheiros → Download**) e toca em **Instalar**.
+4. Se o Android disser que a instalação está bloqueada: toca em **Definições**, ativa **Permitir desta fonte**, volta atrás e toca em **Instalar**.
+5. Se aparecer o aviso do **Google Play Protect**, toca em **Instalar mesmo assim**.
+6. Toca em **Abrir**.
 
-```
-adb install escalas-arq.apk
-```
+### Passando o ficheiro pelo computador
 
-## Instalar só com o telemóvel
+1. Descarrega o `escalas-arq.apk` no computador (ver Opção 2, passo 2).
+2. Copia-o para a pasta **Download** do telemóvel por cabo USB (modo **Transferência de ficheiros**; no Mac precisas da app gratuita *Android File Transfer*) ou envia-o para ti próprio por email, WhatsApp ou Google Drive.
+3. No telemóvel, abre-o em **Ficheiros → Download** e segue os passos 3 a 6 acima.
 
-Sem computador: no telemóvel, abre https://github.com/mtsguerra/escalasArq/releases, toca em `escalas-arq.apk` (em **Assets**) e segue o passo 3 acima. Se o browser avisar que o ficheiro "pode ser perigoso", toca em **Descarregar na mesma**.
+Com depuração USB ativa, também podes instalar com `adb install escalas-arq.apk`.
 
 ## Atualizar
 
-Descarrega o `escalas-arq.apk` da versão nova e instala por cima (ou `adb install -r escalas-arq.apk`). Os dados mantêm-se.
+- **Browser**: descarrega o ZIP outra vez e substitui a pasta.
+- **Telemóvel ou emulador**: descarrega o `escalas-arq.apk` da versão nova e instala por cima (ou `adb install -r escalas-arq.apk`). Os dados mantêm-se.
 
 ## Problemas comuns
 
 | Problema | Solução |
 |---|---|
 | Não encontro o ficheiro no telemóvel | App **Ficheiros → Download** |
+| O `index.html` abre como texto | Abre com o browser: botão direito → **Abrir com** → Chrome/Edge/Firefox |
 | "App não instalada" | Desinstala a versão antiga e instala de novo |
 | Não aparece a opção de fontes desconhecidas | Definições → Apps → Acesso especial → Instalar apps desconhecidas |
 | O telemóvel não aparece no computador por USB | Muda o modo USB para **Transferência de ficheiros** e experimenta outro cabo |
