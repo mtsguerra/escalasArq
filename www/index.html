@@ -176,7 +176,10 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 <div>
 <div class="pair">
   <div><label for="ab">Área bruta (m²)</label><div class="stp"><button type="button" aria-label="Menos 100" onclick="bump('ab',-100)">−</button><input id="ab" type="number" min="0" step="100" inputmode="decimal" value="20000" oninput="calc()"><button type="button" aria-label="Mais 100" onclick="bump('ab',100)">+</button></div></div>
-  <div><label for="nc">Unid. comerciais</label><div class="stp"><button type="button" aria-label="Menos 1" onclick="bump('nc',-1)">−</button><input id="nc" type="number" min="0" step="1" inputmode="numeric" value="0" oninput="calc()"><button type="button" aria-label="Mais 1" onclick="bump('nc',1)">+</button></div></div>
+  <div><label for="nc">Área comercial (m²)</label><div class="stp"><button type="button" aria-label="Menos 50" onclick="bump('nc',-50)">−</button><input id="nc" type="number" min="0" step="50" inputmode="decimal" value="0" oninput="calc()"><button type="button" aria-label="Mais 50" onclick="bump('nc',50)">+</button></div></div>
+</div>
+<div class="pair">
+  <div><label for="um">m² por unidade comercial</label><div class="stp"><button type="button" aria-label="Menos 10" onclick="bump('um',-10)">−</button><input id="um" type="number" min="1" step="10" inputmode="decimal" value="100" oninput="calc()"><button type="button" aria-label="Mais 10" onclick="bump('um',10)">+</button></div></div>
 </div>
 <div class="mixhead"><label title="Enunciado: 20% T0, 20% T1, 30% T2, 30% T3">Mix de tipologias</label><span id="soma"></span><button type="button" class="ref" onclick="reset()">repor</button></div>
 <div class="mix">
@@ -282,7 +285,7 @@ function renderCalcs(){
     return '<div class="f"><span class="l">'+f.nome+(f.exemplo?'<span class="tag">exemplo</span>':'')+(f.ref&&R[f.ref]?refBtn(f.ref):'')+'</span><b'+(v==null?' class="err"':'')+'>'+(v==null?'erro':v+' '+(f.un||''))+'</b><code>'+f.expr+'</code></div>'}).join(''):'<p style="font-size:.85rem">Ainda sem fórmulas.</p>';
 }
 function calc(){
-  const A=+$('ab').value||0, nc=+$('nc').value||0;
+  const A=+$('ab').value||0, nc=+$('nc').value||0, um=+$('um').value||0, un=um>0?Math.ceil(nc/um):0; // un = unidades comerciais (1 lugar cada)
   const poli=A*0.10, hab=A-poli;               // mínimo 10% polivalentes
   const pc=[0,1,2,3,4].map(i=>+$('p'+i).value||0), ref=[20,20,30,30,0], ab=[60,80,110,135,160]; // T4: 160 m² assumido, não consta do enunciado
   const soma=pc.reduce((a,b)=>a+b,0);
@@ -304,7 +307,7 @@ function calc(){
   const li=(l,v,k,c)=>'<div class="li"><span class="l">'+sw(c)+l+(k?refBtn(k):'')+'</span><b>'+v+'</b></div>';
   $('stats').innerHTML=stat('Apartamentos',N,'',0)+stat('Habitação',hab.toFixed(0)+' <small>m²</small>','',CORES.hab)+stat('Polivalentes',poli.toFixed(0)+' <small>m²</small>','poli',CORES.poli)+stat('Parcelas mín.',Math.ceil(N/60),'parc',CORES.verde);
   $('tip').innerHTML='<h3>Tipologias</h3><div class="rows">'+T.map(t=>'<div class="era"><span class="l">'+t[0]+' · '+t[1]+'%'+(t[0]=='T0'?refBtn('mix'):'')+'</span><em>'+t[2]+'</em><i style="--p:'+Math.min(100,t[1])+'%"></i></div>').join('')+'</div>';
-  $('imp').innerHTML='<h3>Implantação</h3>'+li('Estac. coberto',Math.ceil(1.5*N+poli/50),'cob',CORES.est)+li('Estac. ar livre',Math.ceil(.25*N+nc),'livre',CORES.est)+li('Permeável',"30%",'parc',CORES.verde)+li('Pisos','3 a 6','pisos')+li('Máx. apt./parcela',60,'parc',CORES.verde);
+  $('imp').innerHTML='<h3>Implantação</h3>'+li('Estac. coberto',Math.ceil(1.5*N+poli/50),'cob',CORES.est)+li('Estac. ar livre',Math.ceil(.25*N+un),'livre',CORES.est)+li('Permeável',"30%",'parc',CORES.verde)+li('Pisos','3 a 6','pisos')+li('Máx. apt./parcela',60,'parc',CORES.verde);
   const npar=+$('npar').value||0, npis=+$('npis').value||0;
   const ck=(l,v,ok,k)=>'<div class="li"><span class="l">'+l+refBtn(k)+'</span><b class="'+(ok?'ok':'no')+'">'+v+(ok?' ✓':' ✗')+'</b></div>';
   const ntipos=pc.filter(x=>x>0).length, aptParc=npar?N/npar:Infinity;
@@ -316,12 +319,12 @@ function calc(){
   $('ter').innerHTML='<h3>Terreno · 20 050 m²'+refBtn('area')+'</h3><div class="stats mini">'+ms('Vias 30%',fmt(LOTE*.3)+' m²','cos')+ms('Edificável',fmt(LOTE*.7)+' m²','cos')+ms('Máx. enunciado','20 000 m²','maxab')+ms('Pegada',fmt(pegada)+' m²')+ms('Volume',fmt(volume)+' m³','maxab')+'</div>';
   const dias=d=>{const h=new Date();const n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5);return n>0?n+(n==1?' dia':' dias'):n==0?'hoje':'passou'};
   $('cal').innerHTML='<h3>Prazos e cores</h3><div class="stats mini">'+ms('Entrega 3 dez.',dias(new Date(2026,11,3)),'data')+ms('Apresent.',dias(new Date(2026,11,9)))+'<div class="stat"><span class="l">Cores'+refBtn('cores')+'</span><b class="sws" title="Habitação, polivalentes, acessos e estacionamentos, verdes"><i style="background:'+CORES.hab+'"></i><i style="background:'+CORES.poli+'"></i><i style="background:'+CORES.est+'"></i><i style="background:'+CORES.verde+'"></i></b></div></div>';
-  V={npar,npis,pegada,volume,A,hab,poli,nc,N,mediaAB:media,parcelas:Math.ceil(N/60),estCob:Math.ceil(1.5*N+poli/50),estLivre:Math.ceil(.25*N+nc)};
+  V={npar,npis,pegada,volume,A,hab,poli,nc,N,mediaAB:media,parcelas:Math.ceil(N/60),estCob:Math.ceil(1.5*N+poli/50),estLivre:Math.ceil(.25*N+un)};
   pc.forEach((x,i)=>{V['pT'+i]=x;V['T'+i]=Math.round(N*x/100)});
   renderCalcs();
   try{localStorage.setItem('escalasarq',JSON.stringify(IDS.map(i=>$(i).value)))}catch(e){}
 }
-const IDS=['ab','nc','p0','p1','p2','p3','p4','npar','npis'];
+const IDS=['ab','nc','p0','p1','p2','p3','p4','npar','npis','um'];
 function bump(id,d){const el=$(id);el.value=Math.max(+el.min||0,(+el.value||0)+d);calc()}
 function reset(){[20,20,30,30,0].forEach((v,i)=>$('p'+i).value=v);calc()}
 try{const sv=JSON.parse(localStorage.getItem('escalasarq'));if(Array.isArray(sv))IDS.forEach((i,k)=>{if(sv[k]!=null)$(i).value=sv[k]})}catch(e){}
