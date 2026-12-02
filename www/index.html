@@ -43,10 +43,9 @@ nav button b{font-variant-numeric:tabular-nums;margin-right:.4rem}
 nav button.on{background:var(--paper);color:var(--chocolate);border-top-color:var(--oxblood);box-shadow:0 -4px 10px -6px rgb(67 40 24/.25)}
 nav button.on b{color:var(--oxblood)}
 
-section{display:none;position:relative;background:var(--paper);padding:1rem 1.25rem;
-  box-shadow:0 1px 1px rgb(67 40 24/.08),0 10px 24px -8px rgb(67 40 24/.28),0 28px 56px -20px rgb(67 40 24/.24)}
+section{display:none;position:relative;background:var(--paper);padding:.9rem 1.1rem 1rem;border:2px solid var(--rule);
+  box-shadow:.25rem .25rem 0 color-mix(in oklab,#6f1d1b 18%,transparent)}
 section.on{display:block;animation:enter 320ms var(--ease)}
-section::before{content:"";position:absolute;inset:.6rem;border:1.5px solid var(--rule);pointer-events:none}
 @keyframes enter{from{opacity:0;transform:translateX(4%) rotate(.3deg)}}
 
 h2,label,.cap{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
@@ -64,11 +63,33 @@ input:focus,select:focus{outline:0;border-color:var(--russet);box-shadow:0 0 0 3
 #aviso:empty{display:none}
 
 /* Legenda: células ruladas como o title block do Archiversal */
-#out{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--rule);align-content:start}
-.c{padding:.35rem .6rem;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);min-width:0}
-.c:nth-child(2n){border-right:0}
-.c span{display:block;font-size:.625rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);line-height:1.3}
-.c b{font-size:1.05rem;font-weight:650;font-variant-numeric:tabular-nums}
+/* Tira de números e listas ruladas, como a Biblioteca do Archiversal */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);margin-bottom:.9rem}
+.stat{display:grid;gap:.2rem;padding:.5rem .75rem;border-right:1px solid var(--hair);min-width:0}
+.stat:last-child{border-right:0}
+.l{display:flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;font-size:.625rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);line-height:1.25}
+.l i{width:.55rem;height:.55rem;margin-right:.35rem;flex:none;outline:1px solid var(--rule)}
+.stat b{font-size:1.75rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat:first-child b{color:var(--oxblood)}
+.stat small{font-size:.8rem;font-weight:650;color:var(--soft)}
+.prog{display:grid;gap:1rem}
+@media(min-width:48rem){.prog{grid-template-columns:1.15fr 1fr 1fr;gap:1.25rem}}
+.prog h3{margin:0 0 .4rem;padding:.35rem .6rem;border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.era{display:grid;grid-template-columns:1fr auto;gap:.15rem .5rem;padding:.4rem .6rem}
+.era em{font-style:normal;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.era i{grid-column:1/-1;position:relative;height:4px;background:var(--hair)}
+.era i::after{content:"";position:absolute;inset:0;width:var(--p);background:var(--oxblood);transition:width 320ms var(--ease)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.45rem .6rem;border-top:1px solid var(--hair)}
+.li:first-of-type{border-top:0}
+.li b{font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:47.99rem){
+  .stat b{font-size:1.15rem}.stat{padding:.4rem .5rem}
+  #tip .rows{display:grid;grid-template-columns:repeat(5,1fr)}
+  .era{grid-template-columns:1fr;text-align:center;padding:.3rem .2rem}.era i{display:none}
+  .era .l{justify-content:center}
+  #imp{display:grid;grid-template-columns:1fr 1fr;column-gap:.5rem}#imp h3{grid-column:1/-1}
+  .li{padding:.3rem .4rem}
+}
 .ref{font:inherit;font-size:.625rem;font-weight:700;color:var(--russet);background:none;border:0;padding:.3rem .2rem;margin-left:.15rem;cursor:pointer;text-decoration:underline;min-height:1.75rem}
 .ref:hover{color:var(--oxblood)}
 .prog{display:grid;gap:.75rem}
@@ -101,11 +122,12 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 
 <section id="s1" class="on">
 <h2>Programa residencial</h2>
+<div id="stats" class="stats"></div>
 <div class="prog">
 <div>
 <div class="pair">
   <div><label for="ab">Área bruta (m²) · máx. 20000</label><input id="ab" type="number" inputmode="decimal" value="20000" oninput="calc()"></div>
-  <div><label for="nc">Polivalentes com./escrit. (n.º)</label><input id="nc" type="number" inputmode="numeric" value="0" oninput="calc()"></div>
+  <div><label for="nc">Unid. comerciais (n.º)</label><input id="nc" type="number" inputmode="numeric" value="0" oninput="calc()"></div>
 </div>
 <label>Mix de tipologias (%) · enunciado 20/20/30/30</label>
 <div class="mix">
@@ -117,7 +139,8 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 </div>
 <p id="aviso" role="status"></p>
 </div>
-<div id="out"></div>
+<div id="tip"></div>
+<div id="imp"></div>
 </div>
 </section>
 
@@ -164,6 +187,8 @@ function tab(n){[1,2,3].forEach(i=>{$('s'+i).classList.toggle('on',i==n);$('b'+i
 $('pdf').href=PDF;
 $('regras').innerHTML=Object.keys(R).map(k=>'<div class="rule"><span class="cap">pág. '+R[k].p+' · '+R[k].t+'</span><q>“'+R[k].q+'”</q>'+link(k)+'</div>').join('');
 
+// cores do enunciado (pág. 3): habitação amarelo, polivalentes laranja, acessos/estacionamentos cinza, verdes verde
+const CORES={hab:'#d9a621',poli:'#d9772b',est:'#8a8178',verde:'#6b8e4e'};
 function calc(){
   const A=+$('ab').value||0, nc=+$('nc').value||0;
   const poli=A*0.10, hab=A-poli;               // mínimo 10% polivalentes
@@ -180,13 +205,13 @@ function calc(){
   if(A>20000) av.push('Acima do máximo de 20 000 m² do enunciado. '+refBtn('maxab'));
   if(poli<A*0.10-1e-9) av.push('Polivalentes abaixo de 10%. '+refBtn('poli'));
   $('aviso').innerHTML=av.join('<br>');
-  const rows=[['Polivalentes (mín. 10%) '+refBtn('poli'),poli.toFixed(0)+' m²'],['Habitação',hab.toFixed(0)+' m²'],['Total de apartamentos',N]];
-  ['T0','T1','T2','T3','T4'].forEach((k,i)=>{ if(i<4||pc[4]>0) rows.push([k+' ('+pc[i]+'%)'+(i==0?' '+refBtn('mix'):''),Math.round(N*pc[i]/100)]) });
-  rows.push(['Parcelas mínimas (máx. 60 apt.) '+refBtn('parc'),Math.ceil(N/60)],
-    ['Estac. coberto '+refBtn('cob'),Math.ceil(1.5*N+poli/50)+' lugares'],
-    ['Estac. ao ar livre '+refBtn('livre'),Math.ceil(.25*N+nc)+' lugares'],
-    ['Pisos permitidos '+refBtn('pisos'),'3 a 6'],['Permeável por parcela '+refBtn('parc'),'30%']);
-  $('out').innerHTML=rows.map(r=>'<div class="c"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+  const T=['T0','T1','T2','T3','T4'].map((k,i)=>[k,pc[i],Math.round(N*pc[i]/100)]).filter((t,i)=>i<4||pc[4]>0);
+  const sw=c=>c?'<i style="background:'+c+'"></i>':'';
+  const stat=(l,v,k,c)=>'<div class="stat"><span class="l">'+sw(c)+l+(k?refBtn(k):'')+'</span><b>'+v+'</b></div>';
+  const li=(l,v,k,c)=>'<div class="li"><span class="l">'+sw(c)+l+(k?refBtn(k):'')+'</span><b>'+v+'</b></div>';
+  $('stats').innerHTML=stat('Apartamentos',N,'',0)+stat('Habitação',hab.toFixed(0)+' <small>m²</small>','',CORES.hab)+stat('Polivalentes',poli.toFixed(0)+' <small>m²</small>','poli',CORES.poli)+stat('Parcelas mín.',Math.ceil(N/60),'parc',CORES.verde);
+  $('tip').innerHTML='<h3>Tipologias</h3><div class="rows">'+T.map(t=>'<div class="era"><span class="l">'+t[0]+' · '+t[1]+'%'+(t[0]=='T0'?refBtn('mix'):'')+'</span><em>'+t[2]+'</em><i style="--p:'+Math.min(100,t[1])+'%"></i></div>').join('')+'</div>';
+  $('imp').innerHTML='<h3>Implantação</h3>'+li('Estac. coberto',Math.ceil(1.5*N+poli/50),'cob',CORES.est)+li('Estac. ar livre',Math.ceil(.25*N+nc),'livre',CORES.est)+li('Permeável',"30%",'parc',CORES.verde)+li('Pisos','3 a 6','pisos')+li('Máx. apt./parcela',60,'parc',CORES.verde);
 }
 function conv(from){
   const e=+$('esc').value;
