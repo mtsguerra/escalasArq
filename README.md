@@ -20,11 +20,56 @@ Não precisas de computador, IntelliJ nem Android Studio. Só do telemóvel e de
 6. Se aparecer o aviso do **Google Play Protect** ("app não verificada"), toca em **Instalar mesmo assim**.
 7. Toca em **Abrir**. A app "Escalas Arq" fica no ecrã de aplicações.
 
-### Atualizar
+## Instalar a partir do computador (Windows, Mac ou Linux)
+
+O APK instala-se sempre no telemóvel Android; o computador serve para descarregar e enviar o ficheiro.
+
+### Opção A: enviar o ficheiro (a mais simples)
+
+1. No computador, abre https://github.com/mtsguerra/escalasArq/releases e descarrega `escalas-arq.apk` da versão mais recente.
+2. Passa o ficheiro para o telemóvel de uma destas formas:
+   - **Cabo USB**: liga o telemóvel, escolhe "Transferência de ficheiros" e copia o APK para a pasta **Download**. No Mac, precisas primeiro da app gratuita *Android File Transfer*.
+   - **Sem cabo**: envia-o para ti próprio por email, WhatsApp/Telegram ou Google Drive e descarrega-o no telemóvel.
+3. No telemóvel, abre o ficheiro (app **Ficheiros → Download**) e segue os passos 5 a 7 da secção anterior.
+
+### Opção B: instalar por cabo com `adb`
+
+1. No telemóvel: **Definições → Sobre o telefone**, toca 7 vezes em **Número da compilação** para ativar o modo de programador.
+2. Em **Definições → Opções de programador**, ativa **Depuração USB**.
+3. Instala o `adb` (parte das *platform-tools* do Android):
+   - Windows: descarrega https://developer.android.com/tools/releases/platform-tools e descompacta.
+   - Mac: `brew install android-platform-tools`
+   - Linux: `sudo apt install adb`
+4. Liga o telemóvel por USB e aceita o pedido "Permitir depuração USB".
+5. Confirma que o telemóvel aparece com `adb devices` e instala:
+
+```
+adb install escalas-arq.apk
+```
+
+Para atualizar por cima de uma versão já instalada: `adb install -r escalas-arq.apk`.
+
+### Opção C: compilar o APK no computador
+
+Só é preciso se quiseres alterar a app. Requisitos: [Node 20](https://nodejs.org), [JDK 17](https://adoptium.net) e o [Android SDK](https://developer.android.com/studio) (vem com o Android Studio; define `ANDROID_HOME`).
+
+```
+git clone https://github.com/mtsguerra/escalasArq.git
+cd escalasArq
+npm install
+npx cap add android
+npx cap sync android
+cd android
+./gradlew assembleDebug        # no Windows: gradlew.bat assembleDebug
+```
+
+O APK fica em `android/app/build/outputs/apk/debug/app-debug.apk`. Instala-o com a Opção A ou B.
+
+## Atualizar
 
 Descarrega o `escalas-arq.apk` da versão nova e instala por cima. Os dados mantêm-se.
 
-### Problemas comuns
+## Problemas comuns
 
 | Problema | Solução |
 |---|---|
