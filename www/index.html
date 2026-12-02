@@ -112,6 +112,8 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 .strip2 h3{margin:0 0 .2rem;padding:.25rem .6rem;border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .mini{grid-template-columns:repeat(auto-fit,minmax(4.5rem,1fr));margin-bottom:0}
 .mini .stat b{font-size:1.05rem}
+.mini .l{flex-wrap:wrap;white-space:normal}.mini .stat{align-content:space-between}
+.prog h3 .ref,.strip2 h3 .ref{min-height:0;padding:0 .2rem}
 .sws i{display:inline-block;width:.85rem;height:.85rem;margin-right:.25rem;outline:1px solid var(--rule)}
 @media(max-width:47.99rem){.strip2{display:none}}
 .three{display:grid;gap:1rem}
@@ -120,7 +122,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .stp{display:grid;grid-template-columns:2.25rem 1fr 2.25rem;align-items:stretch}
 .stp>*{grid-row:1}.stp>button:first-child{grid-column:1}.stp>input{grid-column:2}.stp>button:last-child{grid-column:3}
-.stp input{border-radius:0;border-left:0;border-right:0;text-align:center;font-weight:650;font-size:1.05rem;padding:0 1.6rem 0 .25rem}
+.stp input{border-radius:0;border-left:0;border-right:0;text-align:center;font-weight:650;font-size:1.05rem;padding:0 .25rem}
 .stp .u{grid-column:2;justify-self:end;align-self:center;margin-right:.5rem;font-size:.7rem;font-weight:700;color:var(--soft);pointer-events:none}
 .stp button{border:1px solid var(--rule);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);color:var(--chocolate);font:inherit;font-size:1.25rem;font-weight:700;line-height:1;cursor:pointer;transition:background-color 160ms var(--ease),transform 100ms var(--ease)}
 .stp button:first-child{border-radius:2px 0 0 2px}.stp button:last-child{border-radius:0 2px 2px 0}
@@ -173,10 +175,10 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 <div class="prog">
 <div>
 <div class="pair">
-  <div><label for="ab">Área bruta · máx. 20000</label><div class="stp"><button type="button" aria-label="Menos 100" onclick="bump('ab',-100)">−</button><input id="ab" type="number" min="0" step="100" inputmode="decimal" value="20000" oninput="calc()"><span class="u">m²</span><button type="button" aria-label="Mais 100" onclick="bump('ab',100)">+</button></div></div>
-  <div><label for="nc">Unid. comerciais</label><div class="stp"><button type="button" aria-label="Menos 1" onclick="bump('nc',-1)">−</button><input id="nc" type="number" min="0" step="1" inputmode="numeric" value="0" oninput="calc()"><span class="u">n.º</span><button type="button" aria-label="Mais 1" onclick="bump('nc',1)">+</button></div></div>
+  <div><label for="ab">Área bruta (m²)</label><div class="stp"><button type="button" aria-label="Menos 100" onclick="bump('ab',-100)">−</button><input id="ab" type="number" min="0" step="100" inputmode="decimal" value="20000" oninput="calc()"><button type="button" aria-label="Mais 100" onclick="bump('ab',100)">+</button></div></div>
+  <div><label for="nc">Unid. comerciais</label><div class="stp"><button type="button" aria-label="Menos 1" onclick="bump('nc',-1)">−</button><input id="nc" type="number" min="0" step="1" inputmode="numeric" value="0" oninput="calc()"><button type="button" aria-label="Mais 1" onclick="bump('nc',1)">+</button></div></div>
 </div>
-<div class="mixhead"><label>Mix · enunciado 20/20/30/30</label><span id="soma"></span><button type="button" class="ref" onclick="reset()">repor</button></div>
+<div class="mixhead"><label title="Enunciado: 20% T0, 20% T1, 30% T2, 30% T3">Mix de tipologias</label><span id="soma"></span><button type="button" class="ref" onclick="reset()">repor</button></div>
 <div class="mix">
   <div><label for="p0">T0</label><span class="pc"><input id="p0" type="number" min="0" step="5" inputmode="decimal" value="20" oninput="calc()"></span></div>
   <div><label for="p1">T1</label><span class="pc"><input id="p1" type="number" min="0" step="5" inputmode="decimal" value="20" oninput="calc()"></span></div>
@@ -185,8 +187,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   <div><label for="p4">T4</label><span class="pc"><input id="p4" type="number" min="0" step="5" inputmode="decimal" value="0" oninput="calc()"></span></div>
 </div>
 <div class="pair">
-  <div><label for="npar">Parcelas</label><div class="stp"><button type="button" aria-label="Menos 1" onclick="bump('npar',-1)">−</button><input id="npar" type="number" min="1" step="1" inputmode="numeric" value="3" oninput="calc()"><span class="u">n.º</span><button type="button" aria-label="Mais 1" onclick="bump('npar',1)">+</button></div></div>
-  <div><label for="npis">Pisos (média)</label><div class="stp"><button type="button" aria-label="Menos 1" onclick="bump('npis',-1)">−</button><input id="npis" type="number" min="1" step="1" inputmode="numeric" value="4" oninput="calc()"><span class="u">pisos</span><button type="button" aria-label="Mais 1" onclick="bump('npis',1)">+</button></div></div>
+  <div><label for="npar">Parcelas</label><div class="stp"><button type="button" aria-label="Menos 1" onclick="bump('npar',-1)">−</button><input id="npar" type="number" min="1" step="1" inputmode="numeric" value="3" oninput="calc()"><button type="button" aria-label="Mais 1" onclick="bump('npar',1)">+</button></div></div>
+  <div><label for="npis">Pisos (média)</label><div class="stp"><button type="button" aria-label="Menos 1" onclick="bump('npis',-1)">−</button><input id="npis" type="number" min="1" step="1" inputmode="numeric" value="4" oninput="calc()"><button type="button" aria-label="Mais 1" onclick="bump('npis',1)">+</button></div></div>
 </div>
 <p id="aviso" role="status"></p>
 </div>
@@ -311,9 +313,9 @@ function calc(){
     ck('Pelo menos 3 tipos',ntipos,ntipos>=3,'tipos')+ck('Apt. por parcela ≤ 60',fmt(aptParc),aptParc<=60,'parc')+ck('Pisos entre 3 e 6',npis,npis>=3&&npis<=6,'pisos');
   const ms=(l,v,k)=>'<div class="stat"><span class="l">'+l+(k?refBtn(k):'')+'</span><b>'+v+'</b></div>';
   const pegada=npis?A/npis:0, volume=A*3; // 3 m por piso: 20 000 m² ↔ 60 000 m³ (enunciado)
-  $('ter').innerHTML='<h3>Terreno · 20 050 m²'+refBtn('area')+'</h3><div class="stats mini">'+ms('Vias 30%',fmt(LOTE*.3)+' m²','cos')+ms('Edificável COS 1',fmt(LOTE*.7)+' m²','cos')+ms('Enunciado máx.','20 000 m²','maxab')+ms('Pegada A÷pisos',fmt(pegada)+' m²')+ms('Volume A×3 m',fmt(volume)+' m³','maxab')+'</div>';
+  $('ter').innerHTML='<h3>Terreno · 20 050 m²'+refBtn('area')+'</h3><div class="stats mini">'+ms('Vias 30%',fmt(LOTE*.3)+' m²','cos')+ms('Edificável',fmt(LOTE*.7)+' m²','cos')+ms('Máx. enunciado','20 000 m²','maxab')+ms('Pegada',fmt(pegada)+' m²')+ms('Volume',fmt(volume)+' m³','maxab')+'</div>';
   const dias=d=>{const h=new Date();const n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5);return n>0?n+(n==1?' dia':' dias'):n==0?'hoje':'passou'};
-  $('cal').innerHTML='<h3>Prazos e cores</h3><div class="stats mini">'+ms('Entrega 3 dez.',dias(new Date(2026,11,3)),'data')+ms('Apresent. 9-10 dez.',dias(new Date(2026,11,9)))+'<div class="stat"><span class="l">Cores'+refBtn('cores')+'</span><b class="sws" title="Habitação, polivalentes, acessos e estacionamentos, verdes"><i style="background:'+CORES.hab+'"></i><i style="background:'+CORES.poli+'"></i><i style="background:'+CORES.est+'"></i><i style="background:'+CORES.verde+'"></i></b></div></div>';
+  $('cal').innerHTML='<h3>Prazos e cores</h3><div class="stats mini">'+ms('Entrega 3 dez.',dias(new Date(2026,11,3)),'data')+ms('Apresent.',dias(new Date(2026,11,9)))+'<div class="stat"><span class="l">Cores'+refBtn('cores')+'</span><b class="sws" title="Habitação, polivalentes, acessos e estacionamentos, verdes"><i style="background:'+CORES.hab+'"></i><i style="background:'+CORES.poli+'"></i><i style="background:'+CORES.est+'"></i><i style="background:'+CORES.verde+'"></i></b></div></div>';
   V={npar,npis,pegada,volume,A,hab,poli,nc,N,mediaAB:media,parcelas:Math.ceil(N/60),estCob:Math.ceil(1.5*N+poli/50),estLivre:Math.ceil(.25*N+nc)};
   pc.forEach((x,i)=>{V['pT'+i]=x;V['T'+i]=Math.round(N*x/100)});
   renderCalcs();
