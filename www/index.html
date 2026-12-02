@@ -28,13 +28,13 @@ body{margin:0;min-height:100dvh;color:var(--chocolate);font:400 1rem/1.5 system-
 
 header{position:sticky;top:0;z-index:2;background:var(--chocolate);color:var(--cream);
   padding:env(safe-area-inset-top) 1rem 0;box-shadow:0 1px 0 rgb(40 22 12/.5),0 6px 16px -10px rgb(67 40 24/.6)}
-.rail{height:3rem;display:flex;align-items:center;gap:.75rem;max-width:60rem;margin:auto}
+.rail{height:3rem;display:flex;align-items:center;gap:.75rem;max-width:96rem;margin:auto}
 .mark{width:1.75rem;height:1.75rem;background:var(--oxblood);display:grid;place-items:center}
 .mark svg{width:1.1rem;height:1.1rem;stroke:var(--cream);fill:none;stroke-width:1.5}
 .rail b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem}
 .rail small{margin-left:auto;font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 
-main{max-width:60rem;margin:auto;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom))}
+main{max-width:96rem;margin:auto;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom))}
 nav{display:flex;gap:.25rem;padding-left:.25rem}
 nav button{font:inherit;font-weight:600;font-size:.875rem;border:0;background:none;color:var(--soft);
   padding:.5rem 1rem;min-height:2.5rem;border-radius:6px 6px 0 0;cursor:pointer;border-top:2px solid transparent;
@@ -43,15 +43,15 @@ nav button b{font-variant-numeric:tabular-nums;margin-right:.4rem}
 nav button.on{background:var(--paper);color:var(--chocolate);border-top-color:var(--oxblood);box-shadow:0 -4px 10px -6px rgb(67 40 24/.25)}
 nav button.on b{color:var(--oxblood)}
 
-section{display:none;position:relative;background:var(--paper);padding:.9rem 1.1rem 1rem;border:2px solid var(--rule);
+section{display:none;position:relative;background:var(--paper);padding:.6rem 1rem .75rem;border:2px solid var(--rule);
   box-shadow:.25rem .25rem 0 color-mix(in oklab,#6f1d1b 18%,transparent)}
 section.on{display:block;animation:enter 320ms var(--ease)}
 @keyframes enter{from{opacity:0;transform:translateX(4%) rotate(.3deg)}}
 
 h2,label,.cap{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-h2{font-size:.8125rem;margin:0 0 .5rem;padding-bottom:.4rem;border-bottom:1.5px solid var(--rule);color:var(--chocolate)}
-label{display:block;margin:.6rem 0 .2rem}
-input,select{width:100%;height:2.5rem;padding:0 .75rem;font:inherit;font-size:1rem;color:var(--chocolate);
+h2{font-size:.8125rem;margin:0 0 .5rem;padding-bottom:.3rem;border-bottom:1.5px solid var(--rule);color:var(--chocolate)}
+label{display:block;margin:.45rem 0 .15rem}
+input,select{width:100%;height:2.25rem;padding:0 .75rem;font:inherit;font-size:1rem;color:var(--chocolate);
   background:var(--paper);border:1px solid var(--rule);border-radius:2px;font-variant-numeric:tabular-nums;
   transition:border-color 160ms var(--ease),box-shadow 160ms var(--ease)}
 input:hover,select:hover{border-color:var(--chocolate)}
@@ -64,24 +64,24 @@ input:focus,select:focus{outline:0;border-color:var(--russet);box-shadow:0 0 0 3
 
 /* Legenda: células ruladas como o title block do Archiversal */
 /* Tira de números e listas ruladas, como a Biblioteca do Archiversal */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);margin-bottom:.9rem}
-.stat{display:grid;gap:.2rem;padding:.5rem .75rem;border-right:1px solid var(--hair);min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);margin-bottom:.6rem}
+.stat{display:grid;gap:.1rem;padding:.35rem .75rem;border-right:1px solid var(--hair);min-width:0}
 .stat:last-child{border-right:0}
 .l{display:flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;font-size:.625rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);line-height:1.25}
 .l i{width:.55rem;height:.55rem;margin-right:.35rem;flex:none;outline:1px solid var(--rule)}
-.stat b{font-size:1.75rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat b{font-size:1.5rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .stat:first-child b{color:var(--oxblood)}
 .stat small{font-size:.8rem;font-weight:650;color:var(--soft)}
-.prog{display:grid;gap:1rem}
+.prog{display:grid;gap:.75rem}
 @media(min-width:48rem){.prog{grid-template-columns:1.15fr 1fr 1fr;gap:1.25rem}}
-.prog h3{margin:0 0 .4rem;padding:.35rem .6rem;border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.era{display:grid;grid-template-columns:1fr auto;gap:.15rem .5rem;padding:.4rem .6rem}
-.era em{font-style:normal;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums}
-.era i{grid-column:1/-1;position:relative;height:4px;background:var(--hair)}
+.prog h3{margin:0 0 .2rem;padding:.25rem .6rem;border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.era{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.1rem .5rem;padding:.25rem .6rem}
+.era em{font-style:normal;font-weight:800;font-size:1.05rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.era i{grid-column:1/-1;position:relative;height:3px;background:var(--hair)}
 .era i::after{content:"";position:absolute;inset:0;width:var(--p);background:var(--oxblood);transition:width 320ms var(--ease)}
-.li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.45rem .6rem;border-top:1px solid var(--hair)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.3rem .6rem;border-top:1px solid var(--hair)}
 .li:first-of-type{border-top:0}
-.li b{font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.li b{font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:47.99rem){
   .stat b{font-size:1.15rem}.stat{padding:.4rem .5rem}
   #tip .rows{display:grid;grid-template-columns:repeat(5,1fr)}
@@ -92,8 +92,6 @@ input:focus,select:focus{outline:0;border-color:var(--russet);box-shadow:0 0 0 3
 }
 .ref{font:inherit;font-size:.625rem;font-weight:700;color:var(--russet);background:none;border:0;padding:.3rem .2rem;margin-left:.15rem;cursor:pointer;text-decoration:underline;min-height:1.75rem}
 .ref:hover{color:var(--oxblood)}
-.prog{display:grid;gap:.75rem}
-@media(min-width:48rem){.prog{grid-template-columns:1fr 1fr;gap:1.5rem}}
 #cit{display:none;position:fixed;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));max-width:34rem;margin:auto;z-index:3;padding:.75rem 2.5rem .75rem .75rem;background:var(--paper);border:1.5px solid var(--rule);box-shadow:0 1px 1px rgb(67 40 24/.08),0 10px 24px -8px rgb(67 40 24/.28),0 28px 56px -20px rgb(67 40 24/.24);font-size:.875rem}
 #cit.on{display:block}
 #cit .cap{display:block;color:var(--oxblood);margin-bottom:.3rem}
@@ -103,6 +101,23 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 .rule{break-inside:avoid;padding:.5rem 0;border-bottom:1px solid var(--hair);font-size:.85rem}
 .rule q{display:block;font-style:italic;margin:.15rem 0}
 #regras{columns:2 18rem;column-gap:1.5rem}
+.two{display:grid;gap:1rem}
+@media(min-width:48rem){.two{grid-template-columns:1fr 1.2fr;gap:1.5rem}}
+.two h3{margin:0 0 .4rem;padding:.35rem .6rem;border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sb{display:flex;height:.9rem;border:1.5px solid var(--chocolate);margin-top:.4rem}
+.sb i{flex:1}.sb i:nth-child(odd){background:var(--oxblood)}.sb i:nth-child(even){background:var(--paper)}
+.sbl{display:flex;justify-content:space-between;font-size:.7rem;font-weight:650;font-variant-numeric:tabular-nums;margin-top:.15rem}
+.sheet{position:relative;background:var(--paper);border:1.5px solid var(--chocolate);box-shadow:0 1px 2px rgb(67 40 24/.12),0 4px 10px -4px rgb(67 40 24/.22);height:9rem;aspect-ratio:594/841;margin:.4rem auto 0;display:grid;place-items:center}
+.sheet .lot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:color-mix(in oklab,#d9a621 45%,transparent);border:1.5px solid var(--oxblood);transition:width 320ms var(--ease),height 320ms var(--ease)}
+.dim{font-size:.8rem;text-align:center;margin:.4rem 0 0}
+.f{display:grid;grid-template-columns:1fr auto;gap:.1rem .75rem;padding:.5rem .6rem;border-top:1px solid var(--hair)}
+.f:first-child{border-top:0}
+.f code{grid-column:1/-1;font:.75rem ui-monospace,Menlo,monospace;color:var(--soft)}
+.f b{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums;grid-row:1;grid-column:2}
+.f .err{color:var(--oxblood)}
+.tag{font-size:.625rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--paper);background:var(--russet);padding:.05rem .35rem;margin-left:.4rem}
+.vars{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
+.vars code{font:.75rem ui-monospace,Menlo,monospace;border:1px solid var(--hair);padding:.1rem .35rem;background:color-mix(in oklab,#ffe6a7 55%,#fff8e4)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
 @media (prefers-reduced-motion:reduce){section.on{animation:none}*{transition:none!important}}
 </style>
@@ -117,7 +132,8 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 <nav>
   <button id="b1" class="on" onclick="tab(1)"><b>A-101</b>Programa</button>
   <button id="b2" onclick="tab(2)"><b>A-102</b>Escalas</button>
-  <button id="b3" onclick="tab(3)"><b>A-103</b>Enunciado</button>
+  <button id="b4" onclick="tab(4)"><b>A-103</b>Cálculos</button>
+  <button id="b3" onclick="tab(3)"><b>A-104</b>Enunciado</button>
 </nav>
 
 <section id="s1" class="on">
@@ -146,11 +162,29 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 
 <section id="s2">
 <h2>Conversor de escalas</h2>
+<div class="two">
+<div>
 <label for="esc">Escala 1 :</label>
 <select id="esc" onchange="conv('d')"><option>2000</option><option>1000</option><option selected>500</option><option>200</option><option>100</option></select>
 <div class="pair">
   <div><label for="d">No desenho (mm)</label><input id="d" type="number" inputmode="decimal" oninput="conv('d')"></div>
   <div><label for="r">Na realidade (m)</label><input id="r" type="number" inputmode="decimal" oninput="conv('r')"></div>
+</div>
+<div id="etab" style="margin-top:.9rem"></div>
+</div>
+<div id="evis"></div>
+</div>
+</section>
+
+<section id="s4">
+<h2>Cálculos automáticos</h2>
+<div class="two">
+<div><h3>Fórmulas</h3><div id="calcs"></div></div>
+<div>
+<h3>Variáveis disponíveis</h3>
+<p style="font-size:.85rem;margin:.4rem 0">Para criar um cálculo novo, acrescenta uma linha em <code>FORMULAS</code> no ficheiro <code>www/index.html</code>, com <code>nome</code>, <code>expr</code> e <code>un</code>. Usa estas variáveis:</p>
+<div id="vars" class="vars"></div>
+</div>
 </div>
 </section>
 
@@ -178,17 +212,34 @@ const R={
   parc:{t:'Parcelas e permeabilidade',p:2,q:'deverá ser deixada permeável 30% de cada parcela. Nenhuma parcela deverá ter mais do que 60 apartamentos.'},
   cores:{t:'Cores das plantas',p:3,q:'Habitação, Amarelo; Polivalentes, Laranja; Acessos e Estacionamentos, Cinza; Espaços verdes…Verde.'},
   escalas:{t:'Escalas e formato',p:3,q:'O trabalho será realizado às escalas 1/2000, 1/1000 e 1/500 e a apresentação será em folhas de formato A1, ao alto'},
+  area:{t:'Área de intervenção',p:4,q:'Limite da área de intervenção (20 050 m2)'},
   data:{t:'Entrega',p:3,q:'o exercício decorrerá entre 10 de Novembro e 10 de Dezembro, sendo a entrega realizada em 3 de Dezembro.'}
 };
 const link=k=>'<a href="'+PDF+'#page='+R[k].p+'" target="_blank" rel="noopener">abrir pág. '+R[k].p+' no PDF</a>';
 const refBtn=k=>'<button class="ref" onclick="ver(\''+k+'\')">pág. '+R[k].p+'</button>';
 function ver(k){const c=$('cit');c.innerHTML='<button class="x" aria-label="Fechar" onclick="$(\'cit\').classList.remove(\'on\')">×</button><span class="cap">Enunciado · pág. '+R[k].p+' · '+R[k].t+'</span><q>“'+R[k].q+'”</q>'+link(k);c.classList.add('on')}
-function tab(n){[1,2,3].forEach(i=>{$('s'+i).classList.toggle('on',i==n);$('b'+i).classList.toggle('on',i==n)})}
+function tab(n){[1,2,3,4].forEach(i=>{$('s'+i).classList.toggle('on',i==n);$('b'+i).classList.toggle('on',i==n)})}
 $('pdf').href=PDF;
 $('regras').innerHTML=Object.keys(R).map(k=>'<div class="rule"><span class="cap">pág. '+R[k].p+' · '+R[k].t+'</span><q>“'+R[k].q+'”</q>'+link(k)+'</div>').join('');
 
 // cores do enunciado (pág. 3): habitação amarelo, polivalentes laranja, acessos/estacionamentos cinza, verdes verde
 const CORES={hab:'#d9a621',poli:'#d9772b',est:'#8a8178',verde:'#6b8e4e'};
+// ===== CÁLCULOS AUTOMÁTICOS =====
+// Acrescenta fórmulas aqui. expr é JavaScript e usa as variáveis listadas no separador Cálculos.
+// ref (opcional) é uma chave de R (ex.: 'cob') para mostrar a página do enunciado.
+const FORMULAS=[
+  {nome:'Área bruta média por apartamento',expr:'hab / N',un:'m²',exemplo:true},
+  // {nome:'',expr:'',un:'',ref:''},
+];
+let V={};
+const fmt=x=>typeof x=='number'&&isFinite(x)?x.toLocaleString('pt-PT',{maximumFractionDigits:2}):null;
+function renderCalcs(){
+  const keys=Object.keys(V),vals=Object.values(V);
+  $('vars').innerHTML=keys.map(k=>'<code>'+k+'</code>').join('');
+  $('calcs').innerHTML=FORMULAS.length?FORMULAS.map(f=>{
+    let v=null;try{v=fmt(new Function(...keys,'return ('+f.expr+')')(...vals))}catch(e){}
+    return '<div class="f"><span class="l">'+f.nome+(f.exemplo?'<span class="tag">exemplo</span>':'')+(f.ref&&R[f.ref]?refBtn(f.ref):'')+'</span><b'+(v==null?' class="err"':'')+'>'+(v==null?'erro':v+' '+(f.un||''))+'</b><code>'+f.expr+'</code></div>'}).join(''):'<p style="font-size:.85rem">Ainda sem fórmulas.</p>';
+}
 function calc(){
   const A=+$('ab').value||0, nc=+$('nc').value||0;
   const poli=A*0.10, hab=A-poli;               // mínimo 10% polivalentes
@@ -212,12 +263,29 @@ function calc(){
   $('stats').innerHTML=stat('Apartamentos',N,'',0)+stat('Habitação',hab.toFixed(0)+' <small>m²</small>','',CORES.hab)+stat('Polivalentes',poli.toFixed(0)+' <small>m²</small>','poli',CORES.poli)+stat('Parcelas mín.',Math.ceil(N/60),'parc',CORES.verde);
   $('tip').innerHTML='<h3>Tipologias</h3><div class="rows">'+T.map(t=>'<div class="era"><span class="l">'+t[0]+' · '+t[1]+'%'+(t[0]=='T0'?refBtn('mix'):'')+'</span><em>'+t[2]+'</em><i style="--p:'+Math.min(100,t[1])+'%"></i></div>').join('')+'</div>';
   $('imp').innerHTML='<h3>Implantação</h3>'+li('Estac. coberto',Math.ceil(1.5*N+poli/50),'cob',CORES.est)+li('Estac. ar livre',Math.ceil(.25*N+nc),'livre',CORES.est)+li('Permeável',"30%",'parc',CORES.verde)+li('Pisos','3 a 6','pisos')+li('Máx. apt./parcela',60,'parc',CORES.verde);
+  V={A,hab,poli,nc,N,mediaAB:media,parcelas:Math.ceil(N/60),estCob:Math.ceil(1.5*N+poli/50),estLivre:Math.ceil(.25*N+nc)};
+  pc.forEach((x,i)=>{V['pT'+i]=x;V['T'+i]=Math.round(N*x/100)});
+  renderCalcs();
 }
+const A1=[594,841], LOTE=20050; // folha A1 ao alto (mm); área de intervenção (m²)
 function conv(from){
   const e=+$('esc').value;
   if(from=='d') $('r').value=(+$('d').value*e/1000)||'';
-  else $('d').value=(+$('r').value*1000/e)||'';
+  else if(from=='r') $('d').value=(+$('r').value*1000/e)||'';
+  escVis(e);
 }
+function escVis(e){
+  const d=+$('d').value||1;
+  $('etab').innerHTML='<h3>'+d+' mm no desenho em cada escala</h3>'+[2000,1000,500,200,100].map(x=>'<div class="li" style="border-top:1px solid var(--hair)"><span class="l">1 : '+x+'</span><b>'+fmt(d*x/1000)+' m</b></div>').join('');
+  // barra gráfica: maior comprimento "redondo" que cabe em 60 mm de papel
+  const L=[1,2,5,10,20,50,100,200,500,1000].filter(m=>m*1000/e<=60).pop()||1;
+  const w=L*1000/e;
+  const W=A1[0]*e/1000,H=A1[1]*e/1000, lado=Math.sqrt(LOTE), pw=Math.min(1,lado/W)*100, ph=Math.min(1,lado/H)*100;
+  $('evis').innerHTML='<h3>Barra gráfica 1 : '+e+'</h3><div style="width:'+w+'mm;max-width:100%"><div class="sb"><i></i><i></i><i></i><i></i></div><div class="sbl"><span>0</span><span>'+fmt(L/2)+'</span><span>'+fmt(L)+' m</span></div></div>'+
+   '<h3 style="margin-top:1rem">Folha A1 ao alto '+refBtn('escalas')+'</h3><div class="sheet"><div class="lot" style="width:'+pw+'%;height:'+ph+'%"></div></div>'+
+   '<p class="dim"><b>'+fmt(W)+' × '+fmt(H)+' m</b> cabem na folha. Área de intervenção (20 050 m², como quadrado equivalente '+refBtn('area')+') '+(lado>W||lado>H?'<b style="color:var(--oxblood)">não cabe</b>':'ocupa '+fmt(LOTE/(W*H)*100)+'% da folha')+'.</p>';
+}
+conv('d');
 calc();
 </script>
 </body>
