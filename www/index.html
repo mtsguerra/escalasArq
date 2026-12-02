@@ -28,31 +28,31 @@ body{margin:0;min-height:100dvh;color:var(--chocolate);font:400 1rem/1.5 system-
 
 header{position:sticky;top:0;z-index:2;background:var(--chocolate);color:var(--cream);
   padding:env(safe-area-inset-top) 1rem 0;box-shadow:0 1px 0 rgb(40 22 12/.5),0 6px 16px -10px rgb(67 40 24/.6)}
-.rail{height:3.5rem;display:flex;align-items:center;gap:.75rem;max-width:34rem;margin:auto}
+.rail{height:3rem;display:flex;align-items:center;gap:.75rem;max-width:60rem;margin:auto}
 .mark{width:1.75rem;height:1.75rem;background:var(--oxblood);display:grid;place-items:center}
 .mark svg{width:1.1rem;height:1.1rem;stroke:var(--cream);fill:none;stroke-width:1.5}
 .rail b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem}
 .rail small{margin-left:auto;font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 
-main{max-width:34rem;margin:auto;padding:1.5rem 1rem calc(3rem + env(safe-area-inset-bottom))}
+main{max-width:60rem;margin:auto;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom))}
 nav{display:flex;gap:.25rem;padding-left:.25rem}
 nav button{font:inherit;font-weight:600;font-size:.875rem;border:0;background:none;color:var(--soft);
-  padding:.75rem 1rem;min-height:2.75rem;border-radius:6px 6px 0 0;cursor:pointer;border-top:2px solid transparent;
+  padding:.5rem 1rem;min-height:2.5rem;border-radius:6px 6px 0 0;cursor:pointer;border-top:2px solid transparent;
   transition:background-color 160ms var(--ease)}
 nav button b{font-variant-numeric:tabular-nums;margin-right:.4rem}
 nav button.on{background:var(--paper);color:var(--chocolate);border-top-color:var(--oxblood);box-shadow:0 -4px 10px -6px rgb(67 40 24/.25)}
 nav button.on b{color:var(--oxblood)}
 
-section{display:none;position:relative;background:var(--paper);padding:1.5rem 1.25rem 1.25rem;
+section{display:none;position:relative;background:var(--paper);padding:1rem 1.25rem;
   box-shadow:0 1px 1px rgb(67 40 24/.08),0 10px 24px -8px rgb(67 40 24/.28),0 28px 56px -20px rgb(67 40 24/.24)}
 section.on{display:block;animation:enter 320ms var(--ease)}
 section::before{content:"";position:absolute;inset:.6rem;border:1.5px solid var(--rule);pointer-events:none}
 @keyframes enter{from{opacity:0;transform:translateX(4%) rotate(.3deg)}}
 
 h2,label,.cap{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-h2{font-size:.875rem;margin:0 0 1rem;padding-bottom:.5rem;border-bottom:1.5px solid var(--rule);color:var(--chocolate)}
-label{display:block;margin:1rem 0 .3rem}
-input,select{width:100%;height:2.75rem;padding:0 .75rem;font:inherit;font-size:1rem;color:var(--chocolate);
+h2{font-size:.8125rem;margin:0 0 .5rem;padding-bottom:.4rem;border-bottom:1.5px solid var(--rule);color:var(--chocolate)}
+label{display:block;margin:.6rem 0 .2rem}
+input,select{width:100%;height:2.5rem;padding:0 .75rem;font:inherit;font-size:1rem;color:var(--chocolate);
   background:var(--paper);border:1px solid var(--rule);border-radius:2px;font-variant-numeric:tabular-nums;
   transition:border-color 160ms var(--ease),box-shadow 160ms var(--ease)}
 input:hover,select:hover{border-color:var(--chocolate)}
@@ -60,25 +60,28 @@ input:focus,select:focus{outline:0;border-color:var(--russet);box-shadow:0 0 0 3
 .mix{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
 .mix label{margin:0 0 .3rem;text-align:center}
 .mix input{padding:0 .25rem;text-align:center}
-#aviso{margin:.75rem 0 0;font-size:.875rem;color:var(--oxblood);min-height:0}
+#aviso{margin:.5rem 0 0;font-size:.875rem;color:var(--oxblood);min-height:0}
 #aviso:empty{display:none}
 
 /* Legenda: células ruladas como o title block do Archiversal */
-#out{width:100%;margin-top:1.25rem;border-collapse:collapse;border:1.5px solid var(--rule)}
-#out td{padding:.55rem .75rem;border-bottom:1px solid var(--rule);font-size:.875rem}
-#out tr:last-child td{border-bottom:0}
-#out td:first-child{font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border-right:1px solid var(--rule)}
-#out td+td{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
-
-.ref{font:inherit;font-size:.6875rem;font-weight:700;letter-spacing:.04em;color:var(--russet);background:none;border:0;padding:.35rem .25rem;margin-left:.25rem;cursor:pointer;text-decoration:underline;min-height:2rem}
+#out{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--rule);align-content:start}
+.c{padding:.35rem .6rem;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);min-width:0}
+.c:nth-child(2n){border-right:0}
+.c span{display:block;font-size:.625rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);line-height:1.3}
+.c b{font-size:1.05rem;font-weight:650;font-variant-numeric:tabular-nums}
+.ref{font:inherit;font-size:.625rem;font-weight:700;color:var(--russet);background:none;border:0;padding:.3rem .2rem;margin-left:.15rem;cursor:pointer;text-decoration:underline;min-height:1.75rem}
 .ref:hover{color:var(--oxblood)}
-#cit{display:none;margin-top:1rem;padding:.75rem;background:var(--paper);box-shadow:0 1px 2px rgb(67 40 24/.12),0 4px 10px -4px rgb(67 40 24/.22);font-size:.875rem}
+.prog{display:grid;gap:.75rem}
+@media(min-width:48rem){.prog{grid-template-columns:1fr 1fr;gap:1.5rem}}
+#cit{display:none;position:fixed;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));max-width:34rem;margin:auto;z-index:3;padding:.75rem 2.5rem .75rem .75rem;background:var(--paper);border:1.5px solid var(--rule);box-shadow:0 1px 1px rgb(67 40 24/.08),0 10px 24px -8px rgb(67 40 24/.28),0 28px 56px -20px rgb(67 40 24/.24);font-size:.875rem}
 #cit.on{display:block}
 #cit .cap{display:block;color:var(--oxblood);margin-bottom:.3rem}
 #cit q{display:block;font-style:italic;margin-bottom:.4rem}
+#cit .x{position:absolute;top:.25rem;right:.25rem;width:2.25rem;height:2.25rem;border:0;background:none;font-size:1.25rem;color:var(--chocolate);cursor:pointer}
 a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
-.rule{padding:.75rem 0;border-bottom:1px solid var(--hair)}.rule:last-of-type{border:0}
-.rule q{display:block;font-style:italic;font-size:.9rem;margin-top:.25rem}
+.rule{break-inside:avoid;padding:.5rem 0;border-bottom:1px solid var(--hair);font-size:.85rem}
+.rule q{display:block;font-style:italic;margin:.15rem 0}
+#regras{columns:2 18rem;column-gap:1.5rem}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
 @media (prefers-reduced-motion:reduce){section.on{animation:none}*{transition:none!important}}
 </style>
@@ -98,11 +101,13 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 
 <section id="s1" class="on">
 <h2>Programa residencial</h2>
-<label for="ab">Área bruta acima do solo (m²) · máx. enunciado 20000</label>
-<input id="ab" type="number" inputmode="decimal" value="20000" oninput="calc()">
-<label for="nc">Espaços polivalentes comerciais / escritórios (n.º)</label>
-<input id="nc" type="number" inputmode="numeric" value="0" oninput="calc()">
-<label>Mix de tipologias (%) · enunciado 20 / 20 / 30 / 30</label>
+<div class="prog">
+<div>
+<div class="pair">
+  <div><label for="ab">Área bruta (m²) · máx. 20000</label><input id="ab" type="number" inputmode="decimal" value="20000" oninput="calc()"></div>
+  <div><label for="nc">Polivalentes com./escrit. (n.º)</label><input id="nc" type="number" inputmode="numeric" value="0" oninput="calc()"></div>
+</div>
+<label>Mix de tipologias (%) · enunciado 20/20/30/30</label>
 <div class="mix">
   <div><label for="p0">T0</label><input id="p0" type="number" inputmode="decimal" value="20" oninput="calc()"></div>
   <div><label for="p1">T1</label><input id="p1" type="number" inputmode="decimal" value="20" oninput="calc()"></div>
@@ -111,8 +116,9 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
   <div><label for="p4">T4</label><input id="p4" type="number" inputmode="decimal" value="0" oninput="calc()"></div>
 </div>
 <p id="aviso" role="status"></p>
-<table id="out"></table>
-<div id="cit" role="status"></div>
+</div>
+<div id="out"></div>
+</div>
 </section>
 
 <section id="s2">
@@ -131,6 +137,7 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 <div id="regras"></div>
 </section>
 </main>
+<div id="cit" role="status"></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -152,7 +159,7 @@ const R={
 };
 const link=k=>'<a href="'+PDF+'#page='+R[k].p+'" target="_blank" rel="noopener">abrir pág. '+R[k].p+' no PDF</a>';
 const refBtn=k=>'<button class="ref" onclick="ver(\''+k+'\')">pág. '+R[k].p+'</button>';
-function ver(k){const c=$('cit');c.innerHTML='<span class="cap">Enunciado · pág. '+R[k].p+' · '+R[k].t+'</span><q>“'+R[k].q+'”</q>'+link(k);c.classList.add('on')}
+function ver(k){const c=$('cit');c.innerHTML='<button class="x" aria-label="Fechar" onclick="$(\'cit\').classList.remove(\'on\')">×</button><span class="cap">Enunciado · pág. '+R[k].p+' · '+R[k].t+'</span><q>“'+R[k].q+'”</q>'+link(k);c.classList.add('on')}
 function tab(n){[1,2,3].forEach(i=>{$('s'+i).classList.toggle('on',i==n);$('b'+i).classList.toggle('on',i==n)})}
 $('pdf').href=PDF;
 $('regras').innerHTML=Object.keys(R).map(k=>'<div class="rule"><span class="cap">pág. '+R[k].p+' · '+R[k].t+'</span><q>“'+R[k].q+'”</q>'+link(k)+'</div>').join('');
@@ -179,7 +186,7 @@ function calc(){
     ['Estac. coberto '+refBtn('cob'),Math.ceil(1.5*N+poli/50)+' lugares'],
     ['Estac. ao ar livre '+refBtn('livre'),Math.ceil(.25*N+nc)+' lugares'],
     ['Pisos permitidos '+refBtn('pisos'),'3 a 6'],['Permeável por parcela '+refBtn('parc'),'30%']);
-  $('out').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+  $('out').innerHTML=rows.map(r=>'<div class="c"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
 }
 function conv(from){
   const e=+$('esc').value;
