@@ -17,7 +17,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--cream)}
 /* Em ecrãs largos a escala acompanha a altura da janela, para o separador caber sem scroll (mín. 10px) */
-@media(min-width:48rem){html{font-size:clamp(10px,2.3vh,16px)}}
+@media(min-width:48rem){html{font-size:clamp(11px,3.3vh,16px)}}
 body{margin:0;min-height:100dvh;color:var(--chocolate);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
   background-color:var(--cream);
   background-image:linear-gradient(color-mix(in oklab,#bb9457 34%,transparent) 1px,transparent 1px),
@@ -75,8 +75,9 @@ input:focus,select:focus{outline:0;border-color:var(--russet);box-shadow:0 0 0 3
 .stat:first-child b{color:var(--oxblood)}
 .stat small{font-size:.8rem;font-weight:650;color:var(--soft)}
 .prog{display:grid;gap:.75rem}
-@media(min-width:48rem){.prog{grid-template-columns:1.15fr 1fr 1fr;gap:1.25rem}}
-.prog h3{margin:0 0 .2rem;padding:.25rem .6rem;border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+@media(min-width:48rem){.prog{grid-template-columns:1.1fr 1fr 1fr;gap:1rem}#ck{display:none}}
+@media(min-width:56rem){.prog{grid-template-columns:1.15fr 1fr 1fr 1.1fr}#ck{display:block}}
+.prog h3,.three h3{margin:0 0 .2rem;padding:.25rem .6rem;border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .era{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.1rem .5rem;padding:.25rem .6rem}
 .era em{font-style:normal;font-weight:800;font-size:1.05rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .era i{grid-column:1/-1;position:relative;height:3px;background:var(--hair)}
@@ -106,7 +107,9 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 .band{margin-top:.75rem}
 .band .li{padding:.2rem .6rem}.band .li b{font-size:.9rem}
 .ok{color:var(--russet)}.no{color:var(--oxblood)}
-@media(max-width:47.99rem){.band{display:none}}
+@media(max-width:47.99rem){#ck{display:none}}
+.three{display:grid;gap:1rem}
+@media(min-width:48rem){.three{grid-template-columns:1.2fr 1fr 1fr}}
 .two{display:grid;gap:1rem}
 @media(min-width:48rem){.two{grid-template-columns:1fr 1.2fr;gap:1.5rem}}
 .two h3{margin:0 0 .4rem;padding:.35rem .6rem;border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -167,8 +170,9 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 </div>
 <div id="tip"></div>
 <div id="imp"></div>
+<div id="ck"></div>
 </div>
-<div class="prog band"><div id="ck"></div><div id="ter"></div><div id="cal"></div></div>
+
 </section>
 
 <section id="s2">
@@ -189,8 +193,9 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 
 <section id="s4">
 <h2>Cálculos automáticos</h2>
-<div class="two">
+<div class="three">
 <div><h3>Fórmulas</h3><div id="calcs"></div></div>
+<div><div id="ter"></div><div id="cal" style="margin-top:.75rem"></div></div>
 <div>
 <h3>Variáveis disponíveis</h3>
 <p style="font-size:.85rem;margin:.4rem 0">Para criar um cálculo novo, acrescenta uma linha em <code>FORMULAS</code> no ficheiro <code>www/index.html</code>, com <code>nome</code>, <code>expr</code> e <code>un</code>. Usa estas variáveis:</p>
