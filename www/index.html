@@ -70,6 +70,15 @@ input:focus,select:focus{outline:0;border-color:var(--russet);box-shadow:0 0 0 3
 #out td:first-child{font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border-right:1px solid var(--rule)}
 #out td+td{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
 
+.ref{font:inherit;font-size:.6875rem;font-weight:700;letter-spacing:.04em;color:var(--russet);background:none;border:0;padding:.35rem .25rem;margin-left:.25rem;cursor:pointer;text-decoration:underline;min-height:2rem}
+.ref:hover{color:var(--oxblood)}
+#cit{display:none;margin-top:1rem;padding:.75rem;background:var(--paper);box-shadow:0 1px 2px rgb(67 40 24/.12),0 4px 10px -4px rgb(67 40 24/.22);font-size:.875rem}
+#cit.on{display:block}
+#cit .cap{display:block;color:var(--oxblood);margin-bottom:.3rem}
+#cit q{display:block;font-style:italic;margin-bottom:.4rem}
+a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
+.rule{padding:.75rem 0;border-bottom:1px solid var(--hair)}.rule:last-of-type{border:0}
+.rule q{display:block;font-style:italic;font-size:.9rem;margin-top:.25rem}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
 @media (prefers-reduced-motion:reduce){section.on{animation:none}*{transition:none!important}}
 </style>
@@ -84,6 +93,7 @@ input:focus,select:focus{outline:0;border-color:var(--russet);box-shadow:0 0 0 3
 <nav>
   <button id="b1" class="on" onclick="tab(1)"><b>A-101</b>Programa</button>
   <button id="b2" onclick="tab(2)"><b>A-102</b>Escalas</button>
+  <button id="b3" onclick="tab(3)"><b>A-103</b>Enunciado</button>
 </nav>
 
 <section id="s1" class="on">
@@ -102,6 +112,7 @@ input:focus,select:focus{outline:0;border-color:var(--russet);box-shadow:0 0 0 3
 </div>
 <p id="aviso" role="status"></p>
 <table id="out"></table>
+<div id="cit" role="status"></div>
 </section>
 
 <section id="s2">
@@ -113,31 +124,61 @@ input:focus,select:focus{outline:0;border-color:var(--russet);box-shadow:0 0 0 3
   <div><label for="r">Na realidade (m)</label><input id="r" type="number" inputmode="decimal" oninput="conv('r')"></div>
 </div>
 </section>
+
+<section id="s3">
+<h2>Enunciado · regras</h2>
+<p style="font-size:.875rem;margin:0 0 .5rem"><a id="pdf" href="#" target="_blank" rel="noopener">Abrir o PDF completo</a> (abre no navegador; precisa de internet).</p>
+<div id="regras"></div>
+</section>
 </main>
 
 <script>
 const $=id=>document.getElementById(id);
-function tab(n){[1,2].forEach(i=>{$('s'+i).classList.toggle('on',i==n);$('b'+i).classList.toggle('on',i==n)})}
+// Citações literais da Ficha do 2.º Exercício (FAUP, Projeto 3, 2026-27)
+const PDF='https://github.com/mtsguerra/escalasArq/raw/main/2026-27_Ficha_2o_Exercicio_revista-1.pdf';
+const R={
+  mix:{t:'Percentagens dos tipos',p:2,q:'As suas percentagens relativas deverão ser de aproximadamente 20% de T0s, 20% de T1s, 30% de T2s, 30% de T3s.'},
+  areas:{t:'Áreas por tipologia',p:2,q:'As áreas brutas (AB) a considerar no dimensionamento dos apartamentos serão: T0 - 60m2; T1 - 80 m2; T2 - 110m2 e T3 - 135m2, incluídas as respetivas áreas de acesso.'},
+  tipos:{t:'Tipos de apartamento',p:2,q:'As novas construções deverão incluir, sempre, pelo menos três tipos de apartamentos;'},
+  maxab:{t:'Área máxima',p:2,q:'No total, isso corresponde a um máximo de 20.000m2 de área de piso edificada acima do solo, equivalente a 60.000m3 de volume edificável.'},
+  poli:{t:'Espaços polivalentes',p:2,q:'Da área total a edificar, destinar-se-á um mínimo de 10% a Espaços Polivalentes que possibilitem alternativamente, ser usados como espaços comerciais, de serviços ou até de habitação'},
+  cob:{t:'Estacionamento coberto',p:2,q:'deverão ser previstos 1,5 lugares por cada apartamento e 1 lugar por cada 50m2 de Comércio ou Escritórios.'},
+  livre:{t:'Estacionamento ao ar livre',p:2,q:'deverão ser previstos 0,25 lugares por apartamento e 1 lugar por cada escritório ou espaço comercial.'},
+  pisos:{t:'Pisos',p:2,q:'As novas construções deverão ter entre 3 e 6 pisos.'},
+  parc:{t:'Parcelas e permeabilidade',p:2,q:'deverá ser deixada permeável 30% de cada parcela. Nenhuma parcela deverá ter mais do que 60 apartamentos.'},
+  cores:{t:'Cores das plantas',p:3,q:'Habitação, Amarelo; Polivalentes, Laranja; Acessos e Estacionamentos, Cinza; Espaços verdes…Verde.'},
+  escalas:{t:'Escalas e formato',p:3,q:'O trabalho será realizado às escalas 1/2000, 1/1000 e 1/500 e a apresentação será em folhas de formato A1, ao alto'},
+  data:{t:'Entrega',p:3,q:'o exercício decorrerá entre 10 de Novembro e 10 de Dezembro, sendo a entrega realizada em 3 de Dezembro.'}
+};
+const link=k=>'<a href="'+PDF+'#page='+R[k].p+'" target="_blank" rel="noopener">abrir pág. '+R[k].p+' no PDF</a>';
+const refBtn=k=>'<button class="ref" onclick="ver(\''+k+'\')">pág. '+R[k].p+'</button>';
+function ver(k){const c=$('cit');c.innerHTML='<span class="cap">Enunciado · pág. '+R[k].p+' · '+R[k].t+'</span><q>“'+R[k].q+'”</q>'+link(k);c.classList.add('on')}
+function tab(n){[1,2,3].forEach(i=>{$('s'+i).classList.toggle('on',i==n);$('b'+i).classList.toggle('on',i==n)})}
+$('pdf').href=PDF;
+$('regras').innerHTML=Object.keys(R).map(k=>'<div class="rule"><span class="cap">pág. '+R[k].p+' · '+R[k].t+'</span><q>“'+R[k].q+'”</q>'+link(k)+'</div>').join('');
+
 function calc(){
   const A=+$('ab').value||0, nc=+$('nc').value||0;
-  const poli=A*0.10, hab=A-poli;               // mínimo 10% polivalentes (enunciado)
+  const poli=A*0.10, hab=A-poli;               // mínimo 10% polivalentes
   const pc=[0,1,2,3,4].map(i=>+$('p'+i).value||0), ref=[20,20,30,30,0], ab=[60,80,110,135,160]; // T4: 160 m² assumido, não consta do enunciado
-  const mix={}; ['T0','T1','T2','T3','T4'].forEach((k,i)=>mix[k]=[pc[i]/100,ab[i]]);
   const soma=pc.reduce((a,b)=>a+b,0);
-  // T1-T3 devem manter-se; só T0 é livre sem aviso (o enunciado diz "aproximadamente")
-  let av=[];
-  if(soma!=100) av.push('A soma das percentagens é '+soma+'%, deve ser 100%.');
-  if([1,2,3].some(i=>pc[i]!=ref[i])) av.push('Recomendado manter T1, T2 e T3 em 20/30/30 (enunciado, pág. 2).');
-  if(pc[4]>0) av.push('T4 não existe no enunciado (pág. 2); área de 160 m² assumida por mim.');
-  $('aviso').innerHTML=av.join('<br>');
-  const media=Object.values(mix).reduce((s,[p,a])=>s+p*a,0)/(soma/100||1); // AB média ponderada
+  const media=ab.reduce((s,a,i)=>s+pc[i]/100*a,0)/(soma/100||1); // AB média ponderada
   const N=Math.floor(hab/media);
-  let rows=[['Polivalentes (mín. 10%)',poli.toFixed(0)+' m²'],['Habitação',hab.toFixed(0)+' m²'],['Total de apartamentos',N]];
-  for(const[k,[p]] of Object.entries(mix)) rows.push([k+' ('+p*100+'%)',Math.round(N*p)]);
-  rows.push(['Parcelas mínimas (máx. 60 apt.)',Math.ceil(N/60)],
-    ['Estac. coberto',Math.ceil(1.5*N+poli/50)+' lugares'],
-    ['Estac. ao ar livre',Math.ceil(.25*N+nc)+' lugares'],
-    ['Pisos permitidos','3 a 6'],['Permeável por parcela','30%']);
+  // T1-T3 devem manter-se; o enunciado diz "aproximadamente" e não dá tolerância
+  const av=[];
+  if(soma!=100) av.push('A soma das percentagens é '+soma+'%, deve ser 100%. '+refBtn('mix'));
+  if([1,2,3].some(i=>pc[i]!=ref[i])) av.push('Recomendado manter T1, T2 e T3 em 20/30/30. '+refBtn('mix'));
+  if(pc[4]>0) av.push('T4 não existe no enunciado; área de 160 m² assumida por mim. '+refBtn('areas'));
+  if(pc.filter(x=>x>0).length<3) av.push('Têm de existir pelo menos três tipos de apartamento. '+refBtn('tipos'));
+  if(A>20000) av.push('Acima do máximo de 20 000 m² do enunciado. '+refBtn('maxab'));
+  if(poli<A*0.10-1e-9) av.push('Polivalentes abaixo de 10%. '+refBtn('poli'));
+  $('aviso').innerHTML=av.join('<br>');
+  const rows=[['Polivalentes (mín. 10%) '+refBtn('poli'),poli.toFixed(0)+' m²'],['Habitação',hab.toFixed(0)+' m²'],['Total de apartamentos',N]];
+  ['T0','T1','T2','T3','T4'].forEach((k,i)=>{ if(i<4||pc[4]>0) rows.push([k+' ('+pc[i]+'%)'+(i==0?' '+refBtn('mix'):''),Math.round(N*pc[i]/100)]) });
+  rows.push(['Parcelas mínimas (máx. 60 apt.) '+refBtn('parc'),Math.ceil(N/60)],
+    ['Estac. coberto '+refBtn('cob'),Math.ceil(1.5*N+poli/50)+' lugares'],
+    ['Estac. ao ar livre '+refBtn('livre'),Math.ceil(.25*N+nc)+' lugares'],
+    ['Pisos permitidos '+refBtn('pisos'),'3 a 6'],['Permeável por parcela '+refBtn('parc'),'30%']);
   $('out').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
 }
 function conv(from){
