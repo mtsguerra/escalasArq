@@ -23,14 +23,15 @@ section{display:none}section.on{display:block}
 <input id="ab" type="number" value="20000" oninput="calc()">
 <label>Nº de espaços polivalentes comerciais/escritórios</label>
 <input id="nc" type="number" value="0" oninput="calc()">
-<label>Mix de tipologias (%) — enunciado: 20 / 20 / 30 / 30</label>
+<label>Mix de tipologias (%) — enunciado: 20 / 20 / 30 / 30 (T4 não existe)</label>
 <div style="display:flex;gap:6px">
 <input id="p0" type="number" value="20" oninput="calc()" aria-label="T0 %">
 <input id="p1" type="number" value="20" oninput="calc()" aria-label="T1 %">
 <input id="p2" type="number" value="30" oninput="calc()" aria-label="T2 %">
 <input id="p3" type="number" value="30" oninput="calc()" aria-label="T3 %">
+<input id="p4" type="number" value="0" oninput="calc()" aria-label="T4 %">
 </div>
-<div style="display:flex;gap:6px;font-size:.75rem"><span style="flex:1">T0</span><span style="flex:1">T1</span><span style="flex:1">T2</span><span style="flex:1">T3</span></div>
+<div style="display:flex;gap:6px;font-size:.75rem"><span style="flex:1">T0</span><span style="flex:1">T1</span><span style="flex:1">T2</span><span style="flex:1">T3</span><span style="flex:1">T4</span></div>
 <p id="aviso" style="color:#b00;font-size:.85rem"></p>
 <table id="out"></table>
 </section>
@@ -48,13 +49,14 @@ function tab(n){[1,2].forEach(i=>{$('s'+i).classList.toggle('on',i==n);$('b'+i).
 function calc(){
   const A=+$('ab').value||0, nc=+$('nc').value||0;
   const poli=A*0.10, hab=A-poli;               // mínimo 10% polivalentes (enunciado)
-  const pc=[0,1,2,3].map(i=>+$('p'+i).value||0), ref=[20,20,30,30], ab=[60,80,110,135];
-  const mix={}; ['T0','T1','T2','T3'].forEach((k,i)=>mix[k]=[pc[i]/100,ab[i]]);
+  const pc=[0,1,2,3,4].map(i=>+$('p'+i).value||0), ref=[20,20,30,30,0], ab=[60,80,110,135,160]; // T4: 160 m² assumido, não consta do enunciado
+  const mix={}; ['T0','T1','T2','T3','T4'].forEach((k,i)=>mix[k]=[pc[i]/100,ab[i]]);
   const soma=pc.reduce((a,b)=>a+b,0);
   // T1-T3 devem manter-se; só T0 é livre sem aviso (o enunciado diz "aproximadamente")
   let av=[];
   if(soma!=100) av.push('A soma das percentagens é '+soma+'%, deve ser 100%.');
   if([1,2,3].some(i=>pc[i]!=ref[i])) av.push('Recomendado manter T1, T2 e T3 em 20/30/30 (enunciado, pág. 2).');
+  if(pc[4]>0) av.push('T4 não existe no enunciado (pág. 2); área de 160 m² assumida por mim.');
   $('aviso').innerHTML=av.join('<br>');
   const media=Object.values(mix).reduce((s,[p,a])=>s+p*a,0)/(soma/100||1); // AB média ponderada
   const N=Math.floor(hab/media);
