@@ -101,6 +101,10 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
 .rule{break-inside:avoid;padding:.5rem 0;border-bottom:1px solid var(--hair);font-size:.85rem}
 .rule q{display:block;font-style:italic;margin:.15rem 0}
 #regras{columns:2 18rem;column-gap:1.5rem}
+.band{margin-top:.75rem}
+.band .li{padding:.2rem .6rem}.band .li b{font-size:.9rem}
+.ok{color:var(--russet)}.no{color:var(--oxblood)}
+@media(max-width:47.99rem){.band{display:none}}
 .two{display:grid;gap:1rem}
 @media(min-width:48rem){.two{grid-template-columns:1fr 1.2fr;gap:1.5rem}}
 .two h3{margin:0 0 .4rem;padding:.35rem .6rem;border:1px solid var(--hair);background:color-mix(in oklab,#ffe6a7 55%,#fff8e4);font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -153,11 +157,16 @@ a{color:var(--russet);font-weight:600}a:hover{color:var(--oxblood)}
   <div><label for="p3">T3</label><input id="p3" type="number" inputmode="decimal" value="30" oninput="calc()"></div>
   <div><label for="p4">T4</label><input id="p4" type="number" inputmode="decimal" value="0" oninput="calc()"></div>
 </div>
+<div class="pair">
+  <div><label for="npar">Parcelas (n.º)</label><input id="npar" type="number" inputmode="numeric" value="3" oninput="calc()"></div>
+  <div><label for="npis">Pisos (média)</label><input id="npis" type="number" inputmode="numeric" value="4" oninput="calc()"></div>
+</div>
 <p id="aviso" role="status"></p>
 </div>
 <div id="tip"></div>
 <div id="imp"></div>
 </div>
+<div class="prog band"><div id="ck"></div><div id="ter"></div><div id="cal"></div></div>
 </section>
 
 <section id="s2">
@@ -212,6 +221,7 @@ const R={
   parc:{t:'Parcelas e permeabilidade',p:2,q:'deverá ser deixada permeável 30% de cada parcela. Nenhuma parcela deverá ter mais do que 60 apartamentos.'},
   cores:{t:'Cores das plantas',p:3,q:'Habitação, Amarelo; Polivalentes, Laranja; Acessos e Estacionamentos, Cinza; Espaços verdes…Verde.'},
   escalas:{t:'Escalas e formato',p:3,q:'O trabalho será realizado às escalas 1/2000, 1/1000 e 1/500 e a apresentação será em folhas de formato A1, ao alto'},
+  cos:{t:'Vias e COS',p:2,q:'excluídos arruamentos (considerando-se para isso 30% da área disponível) e com um COS (Coeficiente de Ocupação do Solo) de 1.'},
   area:{t:'Área de intervenção',p:4,q:'Limite da área de intervenção (20 050 m2)'},
   data:{t:'Entrega',p:3,q:'o exercício decorrerá entre 10 de Novembro e 10 de Dezembro, sendo a entrega realizada em 3 de Dezembro.'}
 };
@@ -263,7 +273,20 @@ function calc(){
   $('stats').innerHTML=stat('Apartamentos',N,'',0)+stat('Habitação',hab.toFixed(0)+' <small>m²</small>','',CORES.hab)+stat('Polivalentes',poli.toFixed(0)+' <small>m²</small>','poli',CORES.poli)+stat('Parcelas mín.',Math.ceil(N/60),'parc',CORES.verde);
   $('tip').innerHTML='<h3>Tipologias</h3><div class="rows">'+T.map(t=>'<div class="era"><span class="l">'+t[0]+' · '+t[1]+'%'+(t[0]=='T0'?refBtn('mix'):'')+'</span><em>'+t[2]+'</em><i style="--p:'+Math.min(100,t[1])+'%"></i></div>').join('')+'</div>';
   $('imp').innerHTML='<h3>Implantação</h3>'+li('Estac. coberto',Math.ceil(1.5*N+poli/50),'cob',CORES.est)+li('Estac. ar livre',Math.ceil(.25*N+nc),'livre',CORES.est)+li('Permeável',"30%",'parc',CORES.verde)+li('Pisos','3 a 6','pisos')+li('Máx. apt./parcela',60,'parc',CORES.verde);
-  V={A,hab,poli,nc,N,mediaAB:media,parcelas:Math.ceil(N/60),estCob:Math.ceil(1.5*N+poli/50),estLivre:Math.ceil(.25*N+nc)};
+  const npar=+$('npar').value||0, npis=+$('npis').value||0;
+  const ck=(l,v,ok,k)=>'<div class="li"><span class="l">'+l+refBtn(k)+'</span><b class="'+(ok?'ok':'no')+'">'+v+(ok?' ✓':' ✗')+'</b></div>';
+  const ntipos=pc.filter(x=>x>0).length, aptParc=npar?N/npar:Infinity;
+  $('ck').innerHTML='<h3>Conformidade com o enunciado</h3>'+
+    ck('Área bruta ≤ 20 000',fmt(A)+' m²',A<=20000,'maxab')+ck('Mix soma 100%',soma+'%',soma==100,'mix')+
+    ck('Pelo menos 3 tipos',ntipos,ntipos>=3,'tipos')+ck('Apt. por parcela ≤ 60',fmt(aptParc),aptParc<=60,'parc')+ck('Pisos entre 3 e 6',npis,npis>=3&&npis<=6,'pisos');
+  const li2=(l,v,k)=>'<div class="li"><span class="l">'+l+(k?refBtn(k):'')+'</span><b>'+v+'</b></div>';
+  const pegada=npis?A/npis:0, volume=A*3; // 3 m por piso: 20 000 m² ↔ 60 000 m³ (enunciado)
+  $('ter').innerHTML='<h3>Terreno · 20 050 m²'+refBtn('area')+'</h3>'+li2('Vias (30%)',fmt(LOTE*.3)+' m²','cos')+li2('Edificável, COS 1',fmt(LOTE*.7)+' m²','cos')+
+    li2('Enunciado indica máx.','20 000 m²','maxab')+li2('Pegada (A ÷ pisos)',fmt(pegada)+' m²')+li2('Volume (A × 3 m)',fmt(volume)+' m³','maxab');
+  const dias=d=>{const h=new Date();const n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5);return n>0?n+(n==1?' dia':' dias'):n==0?'hoje':'passou'};
+  $('cal').innerHTML='<h3>Prazos e cores'+refBtn('data')+'</h3>'+li2('Entrega · 3 dez.',dias(new Date(2026,11,3)),'data')+li2('Apresentações · 9 e 10 dez.',dias(new Date(2026,11,9)),'data')+
+    '<div class="li" style="justify-content:flex-start;flex-wrap:wrap;gap:.2rem .8rem"><span class="l">'+sw(CORES.hab)+'Habitação</span><span class="l">'+sw(CORES.poli)+'Polivalentes</span><span class="l">'+sw(CORES.est)+'Acessos/estac.</span><span class="l">'+sw(CORES.verde)+'Verdes'+refBtn('cores')+'</span></div>';
+  V={npar,npis,pegada,volume,A,hab,poli,nc,N,mediaAB:media,parcelas:Math.ceil(N/60),estCob:Math.ceil(1.5*N+poli/50),estLivre:Math.ceil(.25*N+nc)};
   pc.forEach((x,i)=>{V['pT'+i]=x;V['T'+i]=Math.round(N*x/100)});
   renderCalcs();
 }
