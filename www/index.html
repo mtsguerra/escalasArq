@@ -16,6 +16,8 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--cream)}
+/* Em ecrãs largos a escala acompanha a altura da janela, para o separador caber sem scroll (mín. 10px) */
+@media(min-width:48rem){html{font-size:clamp(10px,2.3vh,16px)}}
 body{margin:0;min-height:100dvh;color:var(--chocolate);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
   background-color:var(--cream);
   background-image:linear-gradient(color-mix(in oklab,#bb9457 34%,transparent) 1px,transparent 1px),
