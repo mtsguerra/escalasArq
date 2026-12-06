@@ -44,6 +44,8 @@ nav button{font:inherit;font-weight:600;font-size:.875rem;border:0;background:no
 nav button b{font-variant-numeric:tabular-nums;margin-right:.4rem}
 nav button.on{background:var(--paper);color:var(--chocolate);border-top-color:var(--oxblood);box-shadow:0 -4px 10px -6px rgb(67 40 24/.25)}
 nav button.on b{color:var(--oxblood)}
+nav button{flex:1 1 0;min-width:0}
+@media(max-width:34rem){nav{padding-left:0;gap:.125rem}nav button{padding:.4rem .15rem;font-size:.75rem}nav button b{display:block;margin:0}}
 
 section{display:none;position:relative;background:var(--paper);padding:.6rem 1rem .75rem;border:2px solid var(--rule);
   box-shadow:.25rem .25rem 0 color-mix(in oklab,#6f1d1b 18%,transparent)}
