@@ -229,6 +229,12 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 <div id="vars" class="vars"></div>
 </div>
 </div>
+<h3>Percentagem de redimensionamento</h3>
+<div class="two">
+<div><label for="px">Tamanho original (x)</label><input id="px" type="number" step="any" inputmode="decimal" oninput="pct()"></div>
+<div><label for="py">Novo tamanho (y)</label><input id="py" type="number" step="any" inputmode="decimal" oninput="pct()"></div>
+</div>
+<div class="f"><span class="l">Percentagem a aplicar</span><b id="pr">—</b><code>y / x × 100</code></div>
 </section>
 
 <section id="s3">
@@ -325,6 +331,7 @@ function calc(){
   renderCalcs();
   try{localStorage.setItem('escalasarq',JSON.stringify(IDS.map(i=>$(i).value)))}catch(e){}
 }
+function pct(){const x=+$('px').value,y=+$('py').value;$('pr').textContent=x&&$('py').value!==''?fmt(y/x*100)+' %':'—'}
 const IDS=['ab','nc','p0','p1','p2','p3','p4','npar','npis','um','cota'];
 function bump(id,d){const el=$(id);el.value=Math.max(+el.min||0,(+el.value||0)+d);calc()}
 function reset(){[20,20,30,30,0].forEach((v,i)=>$('p'+i).value=v);calc()}
