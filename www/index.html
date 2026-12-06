@@ -222,7 +222,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 <section id="s4">
 <h2>Cálculos automáticos</h2>
 <div class="two">
-<div><h3>Fórmulas</h3><div id="calcs"></div></div>
+<div><h3>Fórmulas</h3><label for="cota">Cota (x)</label><input id="cota" type="number" step="any" inputmode="decimal" value="50" oninput="calc()"><div id="calcs"></div></div>
 <div>
 <h3>Variáveis disponíveis</h3>
 <p style="font-size:.85rem;margin:.4rem 0">Para criar um cálculo novo, acrescenta uma linha em <code>FORMULAS</code> no ficheiro <code>www/index.html</code>, com <code>nome</code>, <code>expr</code> e <code>un</code>. Usa estas variáveis:</p>
@@ -273,6 +273,7 @@ const CORES={hab:'#d9a621',poli:'#d9772b',est:'#8a8178',verde:'#6b8e4e'};
 // ref (opcional) é uma chave de R (ex.: 'cob') para mostrar a página do enunciado.
 const FORMULAS=[
   {nome:'Área bruta média por apartamento',expr:'hab / N',un:'m²',exemplo:true},
+  {nome:'(x − 50) / 5 − 0,2',expr:'(cota - 50) / 5 - 0.2',un:''},
   // {nome:'',expr:'',un:'',ref:''},
 ];
 let V={};
@@ -319,12 +320,12 @@ function calc(){
   $('ter').innerHTML='<h3>Terreno · 20 050 m²'+refBtn('area')+'</h3><div class="stats mini">'+ms('Vias 30%',fmt(LOTE*.3)+' m²','cos')+ms('Edificável',fmt(LOTE*.7)+' m²','cos')+ms('Máx. enunciado','20 000 m²','maxab')+ms('Pegada',fmt(pegada)+' m²')+ms('Volume',fmt(volume)+' m³','maxab')+'</div>';
   const dias=d=>{const h=new Date();const n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5);return n>0?n+(n==1?' dia':' dias'):n==0?'hoje':'passou'};
   $('cal').innerHTML='<h3>Prazos e cores</h3><div class="stats mini">'+ms('Entrega 3 dez.',dias(new Date(2026,11,3)),'data')+ms('Apresent.',dias(new Date(2026,11,9)))+'<div class="stat"><span class="l">Cores'+refBtn('cores')+'</span><b class="sws" title="Habitação, polivalentes, acessos e estacionamentos, verdes"><i style="background:'+CORES.hab+'"></i><i style="background:'+CORES.poli+'"></i><i style="background:'+CORES.est+'"></i><i style="background:'+CORES.verde+'"></i></b></div></div>';
-  V={npar,npis,pegada,volume,A,hab,poli,nc,N,mediaAB:media,parcelas:Math.ceil(N/60),estCob:Math.ceil(1.5*N+poli/50),estLivre:Math.ceil(.25*N+un)};
+  V={cota:+$('cota').value||0,npar,npis,pegada,volume,A,hab,poli,nc,N,mediaAB:media,parcelas:Math.ceil(N/60),estCob:Math.ceil(1.5*N+poli/50),estLivre:Math.ceil(.25*N+un)};
   pc.forEach((x,i)=>{V['pT'+i]=x;V['T'+i]=Math.round(N*x/100)});
   renderCalcs();
   try{localStorage.setItem('escalasarq',JSON.stringify(IDS.map(i=>$(i).value)))}catch(e){}
 }
-const IDS=['ab','nc','p0','p1','p2','p3','p4','npar','npis','um'];
+const IDS=['ab','nc','p0','p1','p2','p3','p4','npar','npis','um','cota'];
 function bump(id,d){const el=$(id);el.value=Math.max(+el.min||0,(+el.value||0)+d);calc()}
 function reset(){[20,20,30,30,0].forEach((v,i)=>$('p'+i).value=v);calc()}
 try{const sv=JSON.parse(localStorage.getItem('escalasarq'));if(Array.isArray(sv))IDS.forEach((i,k)=>{if(sv[k]!=null)$(i).value=sv[k]})}catch(e){}
